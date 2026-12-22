@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國小數學1上（第6～9單元）AI 練習題出題學習單</title>
+  <script src="./zhuyin.js"></script>
+  <script src="./html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #f97316;
+      --u6: #f97316;
+      --u7: #16a34a;
+      --u8: #0ea5e9;
+      --u9: #8b5cf6;
+      --ans: #dc2626;
+      --radius: 14px;
+      --font-body: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      --font-sheet: "Microsoft JhengHei", "Noto Sans TC", "PingFang TC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0ea5e9 100%);
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(30, 58, 138, 0.18);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.2);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      text-decoration: none;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ai {
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.32);
+    }
+    .btn-ai:hover { filter: brightness(1.06); }
+    .btn-success { background: #16a34a; color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-white { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-white:hover { background: rgba(255,255,255,0.26); }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Layout */
+    .layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar Panel */
+    .sidebar {
+      background: var(--panel);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 78px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+    @media (max-width: 1024px) {
+      .sidebar { position: static; max-height: none; }
+    }
+    .sec-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .card-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    /* Unit Chips */
+    .unit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .unit-item {
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      background: #fff;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .unit-item.active-u6 { border-color: var(--u6); background: #fff7ed; }
+    .unit-item.active-u7 { border-color: var(--u7); background: #f0fdf4; }
+    .unit-item.active-u8 { border-color: var(--u8); background: #f0f9ff; }
+    .unit-item.active-u9 { border-color: var(--u9); background: #f5f3ff; }
+    .unit-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .unit-head input { width: 17px; height: 17px; cursor: pointer; }
+    .unit-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      padding-left: 25px;
+    }
+
+    /* Form Controls */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input[type="text"],
+    .field input[type="password"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 13px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .toggle-row input { width: 18px; height: 18px; cursor: pointer; }
+
+    /* AI Status Banner */
+    .ai-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .ai-badge.offline { background: #e0f2fe; color: #0369a1; }
+    .ai-badge.online { background: #dcfce7; color: #15803d; }
+
+    .status-bar {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-bar.show { display: flex; }
+    .status-bar.error { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    .status-bar.ok { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+
+    /* Worksheet Canvas Area */
+    .preview-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .preview-toolbar {
+      width: 100%;
+      max-width: 210mm;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* A4 Paper */
+    .paper {
+      width: 210mm;
+      max-width: 100%;
+      min-height: 297mm;
+      background: #fff;
+      padding: 16mm 16mm 18mm;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.12);
+      border-radius: 4px;
+      font-family: var(--font-sheet);
+      color: #111827;
+      position: relative;
+    }
+    .paper.font-kai {
+      font-family: "DFKai-SB", "BiauKai", "標楷體", "Noto Serif TC", serif;
+    }
+
+    /* Worksheet Header */
+    .sheet-header {
+      border-bottom: 3px double #334155;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+    .sheet-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sheet-title {
+      font-size: 24px;
+      font-weight: 900;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+    .sheet-subtitle {
+      font-size: 13px;
+      color: #475569;
+      margin-top: 3px;
+    }
+    .score-box {
+      border: 2px solid #334155;
+      border-radius: 10px;
+      width: 78px;
+      height: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .student-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .info-line {
+      display: inline-block;
+      border-bottom: 1.5px solid #334155;
+      min-width: 72px;
+      height: 18px;
+      vertical-align: bottom;
+    }
+    .ans-banner {
+      display: inline-block;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1.5px solid #ef4444;
+      border-radius: 8px;
+      padding: 2px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      margin-left: 8px;
+    }
+
+    /* Question Blocks */
+    .q-section {
+      margin-bottom: 18px;
+      padding: 12px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      position: relative;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      background: #fff;
+    }
+    .q-section:hover .q-tools { opacity: 1; }
+    .q-tools {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      display: flex;
+      gap: 5px;
+      opacity: 0.25;
+      transition: opacity 0.15s;
+    }
+    .q-tools button {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 12px;
+      cursor: pointer;
+      color: #334155;
+      font-weight: 700;
+    }
+    .q-tools button:hover { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-right: 132px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .q-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      color: #fff;
+      display: inline-grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .bg-u6 { background: var(--u6); }
+    .bg-u7 { background: var(--u7); }
+    .bg-u8 { background: var(--u8); }
+    .bg-u9 { background: var(--u9); }
+
+    .unit-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    /* Workbook elements */
+    .blank-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      height: 32px;
+      border: 1.8px solid #64748b;
+      border-radius: 7px;
+      margin: 0 4px;
+      vertical-align: middle;
+      font-size: 18px;
+      font-weight: 800;
+      background: #fff;
+      padding: 0 6px;
+    }
+    .blank-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border: 1.8px solid #64748b;
+      border-radius: 50%;
+      margin: 0 4px;
+      vertical-align: middle;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .ans-text {
+      color: var(--ans);
+      font-weight: 900;
+    }
+    .eq-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    .eq-tag {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .eq-line {
+      flex: 1;
+      max-width: 280px;
+      border-bottom: 1.8px solid #94a3b8;
+      min-height: 26px;
+      padding-left: 8px;
+      font-size: 18px;
+    }
+    .ans-row {
+      text-align: right;
+      margin-top: 8px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    /* Grids inside questions */
+    .sub-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .sub-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .sub-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .sub-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #fafafa;
+      border: 1px dashed #cbd5e1;
+      font-size: 16px;
+    }
+    .sub-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fb923c;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Sequence Bubbles */
+    .seq-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 8px 0;
+    }
+    .seq-bubble {
+      width: 48px;
+      height: 44px;
+      border: 2px solid #f472b6;
+      border-radius: 14px 14px 18px 18px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      font-weight: 800;
+      background: #fff;
+      position: relative;
+    }
+    .seq-arrow { color: #94a3b8; font-weight: 900; }
+
+    /* Ten-frame drawing box */
+    .draw-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      border: 1.5px solid #fb923c;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .draw-cell {
+      height: 30px;
+      border-right: 1px dashed #fdba74;
+      border-bottom: 1px dashed #fdba74;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+    .draw-cell:nth-child(10n) { border-right: none; }
+
+    /* Compare Card (Unit 6) */
+    .cmp-card {
+      border: 1.8px solid #94a3b8;
+      border-radius: 10px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      text-align: center;
+    }
+    .cmp-top {
+      background: #f1f5f9;
+      padding: 6px;
+      font-size: 20px;
+      font-weight: 900;
+      border-bottom: 1.5px solid #cbd5e1;
+    }
+    .cmp-top:first-child, .cmp-bot:first-child { border-right: 1.5px dashed #cbd5e1; }
+    .cmp-bot {
+      height: 38px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    /* Unit 8 Diff Draw Box */
+    .diff-box {
+      border: 1.8px solid #38bdf8;
+      border-radius: 10px;
+      margin: 8px 0;
+      overflow: hidden;
+    }
+    .diff-row {
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 6px 10px;
+      gap: 10px;
+    }
+    .diff-row:first-child { border-bottom: 1.5px solid #bae6fd; }
+    .diff-label {
+      min-width: 72px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0369a1;
+      border-right: 1.5px solid #bae6fd;
+      padding-right: 8px;
+    }
+
+    /* Unit 8 Choose Operation */
+    .op-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 10px 0;
+    }
+    .op-pill {
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    /* Matching (Unit 9) */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 90px 1fr;
+      align-items: center;
+      row-gap: 14px;
+      margin-top: 8px;
+    }
+    .match-left {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 14px;
+    }
+    .match-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 14px;
+    }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #334155;
+      flex-shrink: 0;
+    }
+    .time-pill {
+      border: 1.8px solid #8b5cf6;
+      background: #f5f3ff;
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-size: 18px;
+      font-weight: 800;
+      min-width: 110px;
+      text-align: center;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal h3 { margin: 0 0 10px 0; font-size: 18px; }
+    .modal textarea {
+      width: 100%;
+      min-height: 160px;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Answer sheet page break for print */
+    .answer-page-break {
+      margin-top: 24px;
+      border-top: 2px dashed #94a3b8;
+      padding-top: 16px;
+    }
+
+    /* Right-side Taiwan Textbook Zhuyin (右側直排注音) */
+    .zy-w {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: baseline;
+      line-height: 1.35;
+      margin-right: 0.08em;
+    }
+    .zy-b { display: inline-block; }
+    .zy-r {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.38em;
+      line-height: 1;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      font-weight: 700;
+      color: #334155;
+      margin-left: 0.05em;
+      white-space: nowrap;
+    }
+    .zy-ph {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 0.96;
+    }
+    .zy-t { display: inline-block; margin-left: 0.03em; font-size: 0.95em; }
+    .zy-t-n { font-size: 0.85em; line-height: 0.55; margin-bottom: 0.06em; }
+    .paper.no-zy-show .zy-r { display: none; }
+    .paper.no-zy-show .zy-w { margin-right: 0; }
+
+    /* Print Styles */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    @media print {
+      body { background: #fff; }
+      .topbar, .sidebar, .preview-toolbar, .q-tools, .no-print { display: none !important; }
+      .layout { display: block; padding: 0; max-width: none; }
+      .preview-wrap { gap: 0; }
+      .paper {
+        width: 100%;
+        min-height: auto;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .q-section {
+        border-color: #cbd5e1;
+        margin-bottom: 12px;
+        break-inside: avoid;
+      }
+      .answer-page-break {
+        page-break-before: always;
+        break-before: page;
+        border-top: none;
+        margin-top: 0;
+        padding-top: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">📐</div>
+      <div>
+        <h1>國小數學 1上（第6～9單元）AI 練習題出題學習單</h1>
+        <p>依據課本與習作題型設計：30以內的數・10以內的加法・10以內的減法・幾點鐘</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="btn btn-white" href="../" title="回親子複習首頁">🏠 回首頁</a>
+      <a class="btn btn-white" href="./adventure.html" title="切換到小朋友 iPad 闖關網頁">🎮 平板闖關版</a>
+      <a class="btn btn-white" href="./flashcards.html" title="切換到 10 以內加減速算閃卡">⚡ 速算閃卡</a>
+      <button class="btn btn-white" onclick="openPromptModal()">📋 AI 提示詞匯入</button>
+      <button class="btn btn-success" onclick="downloadPDF(false)">📥 下載 PDF</button>
+      <button class="btn btn-white" onclick="downloadPDF(true)">📥 下載 PDF（含解答）</button>
+      <button class="btn btn-ai" onclick="downloadWord()">📝 下載 Word (.doc)</button>
+      <button class="btn btn-white" onclick="printWorksheet(false)">🖨️ 列印</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left Control Panel -->
+    <aside class="sidebar">
+      <!-- Units -->
+      <div>
+        <div class="sec-title">
+          <span>📚 1. 選擇出題單元</span>
+          <button class="btn btn-outline btn-sm" onclick="toggleAllUnits()">全選 / 取消</button>
+        </div>
+        <div class="unit-list">
+          <label class="unit-item active-u6" id="card-u6">
+            <div class="unit-head">
+              <input type="checkbox" id="chk-u6" checked onchange="syncUnitStyles()" />
+              <span>單元 6：30以內的數</span>
+            </div>
+            <div class="unit-sub">順序填空、10個一圈、畫○表示、排第幾個、比大小</div>
+          </label>
+          <label class="unit-item active-u7" id="card-u7">
+            <div class="unit-head">
+              <input type="checkbox" id="chk-u7" checked onchange="syncUnitStyles()" />
+              <span>單元 7：10以內的加法</span>
+            </div>
+            <div class="unit-sub">看圖列式、合起來應用題、0的加法、合十與計算</div>
+          </label>
+          <label class="unit-item active-u8" id="card-u8">
+            <div class="unit-head">
+              <input type="checkbox" id="chk-u8" checked onchange="syncUnitStyles()" />
+              <span>單元 8：10以內的減法</span>
+            </div>
+            <div class="unit-sub">看圖剩多少、多多少畫○比較、0的減法、選正確算式</div>
+          </label>
+          <label class="unit-item active-u9" id="card-u9">
+            <div class="unit-head">
+              <input type="checkbox" id="chk-u9" checked onchange="syncUnitStyles()" />
+              <span>單元 9：幾點鐘</span>
+            </div>
+            <div class="unit-sub">時間長短先後、鐘面數字、整點與半點、連連看、排序</div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Worksheet Settings -->
+      <div class="card-box">
+        <div class="sec-title">⚙️ 2. 學習單設定</div>
+        <div class="form-row">
+          <div class="field">
+            <label>總大題數</label>
+            <select id="qCount">
+              <option value="4">4 大題（輕量複習）</option>
+              <option value="6">6 大題（標準一張A4）</option>
+              <option value="8">8 大題（雙面練習）</option>
+              <option value="10">10 大題（單元小考）</option>
+              <option value="15" selected>15 大題（完整單元15題）</option>
+              <option value="20">20 大題（綜合總複習）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>難度設計</label>
+            <select id="difficulty">
+              <option value="easy">基礎暖身</option>
+              <option value="standard" selected>課本習作標準</option>
+              <option value="challenge">進階素養挑戰</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>學習單標題</label>
+          <input type="text" id="sheetTitleInput" value="國小一年級上學期 數學練習單（第6～9單元）" oninput="updateHeaderUI()" />
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>副標題 / 班級備註</label>
+          <input type="text" id="sheetSubInput" value="配合課本與習作：30以內的數、10以內的加減法、幾點鐘" oninput="updateHeaderUI()" />
+        </div>
+        <div class="toggle-row">
+          <span>ㄅ 顯示一年級注音</span>
+          <input type="checkbox" id="showZhuyin" checked onchange="toggleZhuyinSheet()" />
+        </div>
+        <div class="toggle-row">
+          <span>🔴 顯示教師解答（紅字）</span>
+          <input type="checkbox" id="showAnswers" onchange="renderWorksheet()" />
+        </div>
+        <div class="toggle-row">
+          <span>✍️ 使用標楷體排版</span>
+          <input type="checkbox" id="useKaiFont" onchange="toggleFont()" />
+        </div>
+      </div>
+
+      <!-- AI Engine Settings -->
+      <div class="card-box">
+        <div class="sec-title">
+          <span>🤖 3. AI 生題引擎設定</span>
+          <span class="ai-badge offline" id="aiStatusBadge">智慧離線引擎</span>
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>生題模式</label>
+          <select id="aiMode" onchange="onAiModeChange()">
+            <option value="offline" selected>免金鑰・課本習作智慧生題（即時）</option>
+            <option value="gemini">Google Gemini API 真實 AI 生題</option>
+            <option value="openai">OpenAI / 相容 API（Groq、Ollama 等）</option>
+          </select>
+        </div>
+
+        <div id="aiConfigBox" style="display:none; margin-top:8px;">
+          <div class="field" style="margin-bottom:8px;">
+            <label>API Key（僅儲存在本機瀏覽器）</label>
+            <input type="password" id="apiKey" placeholder="貼上你的 Gemini 或 OpenAI API Key" onchange="saveAiConfig()" />
+          </div>
+          <div class="field" style="margin-bottom:8px;" id="baseUrlField">
+            <label>API Base URL</label>
+            <input type="text" id="apiBaseUrl" value="https://api.openai.com/v1" onchange="saveAiConfig()" />
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label>模型名稱 (Model)</label>
+            <input type="text" id="apiModel" value="gemini-2.5-flash" onchange="saveAiConfig()" />
+          </div>
+          <div class="field">
+            <label>給 AI 的情境主題偏好（選填）</label>
+            <input type="text" id="aiTheme" placeholder="例如：動物樂園、超商購物、運動會、恐龍世界" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Generate Button -->
+      <button class="btn btn-ai" id="generateBtn" style="width:100%; justify-content:center; padding:13px; font-size:16px;" onclick="generateWorksheet()">
+        ✨ AI 立即生題（產生新練習單）
+      </button>
+
+      <div id="statusBar" class="status-bar"></div>
+    </aside>
+
+    <!-- Right Preview Area -->
+    <section class="preview-wrap">
+      <div class="preview-toolbar no-print">
+        <div style="font-size:13px; color:#475569; font-weight:700;">
+          📄 A4 即時預覽（滑鼠移到每一題可單獨「換一題」或「刪除」）
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="toggleAnswersBtn()">👁️ 切換解答顯示</button>
+          <button class="btn btn-success btn-sm" onclick="downloadPDF(false)">📥 下載 PDF</button>
+          <button class="btn btn-primary btn-sm" onclick="downloadWord()">📝 下載 Word (.doc)</button>
+          <button class="btn btn-outline btn-sm" onclick="printWorksheet(false)">🖨️ 直接列印</button>
+        </div>
+      </div>
+
+      <!-- Main Printable A4 Sheet -->
+      <div class="paper" id="worksheetPaper">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Prompt Copy / JSON Import Modal -->
+  <div class="modal-backdrop" id="promptModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3>📋 免 API Key 也能用！ChatGPT / Gemini 網頁版出題協作</h3>
+        <button class="btn btn-outline btn-sm" onclick="closePromptModal()">✕ 關閉</button>
+      </div>
+      <p style="font-size:13px; color:#475569; margin-top:0;">
+        步驟 1：點「複製出題提示詞」，貼到 Gemini 或 ChatGPT 對話框。<br/>
+        步驟 2：將 AI 回覆的 JSON 貼到下方匯入框，點「匯入並排版成學習單」即可自動繪製時鐘與插圖！
+      </p>
+      <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <button class="btn btn-primary btn-sm" onclick="copyPromptText()">📋 複製出題提示詞</button>
+        <span id="copyHint" style="font-size:12px; color:#16a34a; font-weight:700; align-self:center;"></span>
+      </div>
+      <textarea id="promptPreview" readonly style="min-height:120px; background:#f8fafc; margin-bottom:12px;"></textarea>
+
+      <label style="font-size:13px; font-weight:800; display:block; margin-bottom:6px;">貼上 AI 產生的 JSON：</label>
+      <textarea id="jsonImportInput" placeholder='貼上 AI 輸出的 JSON（例如 { "questions": [ ... ] }）'></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button class="btn btn-outline" onclick="closePromptModal()">取消</button>
+        <button class="btn btn-ai" onclick="importAiJson()">✨ 匯入並排版成學習單</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// =========================================================
+// 1. SVG VISUAL ENGINE (Textbook-accurate Clocks & Objects)
+// =========================================================
+
+const SVG_ICONS = {
+  apple: `<svg viewBox="0 0 36 36" width="28" height="28"><path d="M18 9 C18 5 21 3 23 3" stroke="#78350f" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="7" rx="4" ry="2.2" fill="#22c55e" transform="rotate(-20 22 7)"/><path d="M18 10 C12 8 6 13 7 21 C8 28 13 33 18 31 C23 33 28 28 29 21 C30 13 24 8 18 10 Z" fill="#ef4444"/><ellipse cx="13" cy="17" rx="2.2" ry="4" fill="#fca5a5" opacity="0.6"/></svg>`,
+  orange: `<svg viewBox="0 0 36 36" width="28" height="28"><circle cx="18" cy="20" r="12" fill="#f97316"/><ellipse cx="21" cy="7" rx="4.5" ry="2.4" fill="#16a34a" transform="rotate(-18 21 7)"/><circle cx="14" cy="16" r="2.2" fill="#fed7aa" opacity="0.7"/></svg>`,
+  star: `<svg viewBox="0 0 36 36" width="28" height="28"><polygon points="18,3 22.5,12.5 33,14 25.5,21.5 27.3,32 18,27 8.7,32 10.5,21.5 3,14 13.5,12.5" fill="#fb7185" stroke="#e11d48" stroke-width="1.2"/><circle cx="15" cy="18" r="1.2" fill="#1e293b"/><circle cx="21" cy="18" r="1.2" fill="#1e293b"/></svg>`,
+  fish: `<svg viewBox="0 0 40 32" width="32" height="26"><polygon points="30,16 39,8 39,24" fill="#38bdf8"/><ellipse cx="18" cy="16" rx="13" ry="9" fill="#0ea5e9"/><path d="M16 7 L19 25" stroke="#1e3a8a" stroke-width="2.5"/><circle cx="10" cy="14" r="2" fill="#fff"/><circle cx="9.5" cy="14" r="1" fill="#0f172a"/></svg>`,
+  turtle: `<svg viewBox="0 0 40 32" width="32" height="26"><circle cx="32" cy="16" r="5" fill="#86efac"/><circle cx="34" cy="15" r="1.1" fill="#0f172a"/><ellipse cx="18" cy="17" rx="12" ry="8" fill="#15803d"/><path d="M10 17 H26 M18 9 V25" stroke="#86efac" stroke-width="1.3"/><rect x="10" y="23" width="4" height="5" rx="2" fill="#4ade80"/><rect x="22" y="23" width="4" height="5" rx="2" fill="#4ade80"/></svg>`,
+  leaf: `<svg viewBox="0 0 36 36" width="28" height="28"><path d="M8 29 C8 14 18 6 29 6 C29 18 22 29 8 29 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.4"/><path d="M8 29 L25 10" stroke="#dcfce7" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  balloon: `<svg viewBox="0 0 36 42" width="26" height="30"><ellipse cx="18" cy="15" rx="11" ry="13" fill="#f472b6"/><ellipse cx="14" cy="11" rx="2.5" ry="4" fill="#fbcfe8" opacity="0.7"/><polygon points="18,28 15,31 21,31" fill="#ec4899"/><path d="M18 31 Q21 36 17 41" stroke="#64748b" stroke-width="1.4" fill="none"/></svg>`,
+  pencil: `<svg viewBox="0 0 38 30" width="30" height="24"><g transform="rotate(-25 19 15)"><rect x="6" y="11" width="22" height="8" rx="1" fill="#3b82f6"/><polygon points="28,11 35,15 28,19" fill="#fde68a"/><polygon points="33,14 35,15 33,16" fill="#1e293b"/><rect x="3" y="11" width="4" height="8" rx="1" fill="#f472b6"/></g></svg>`,
+  duck: `<svg viewBox="0 0 38 34" width="30" height="26"><ellipse cx="17" cy="22" rx="11" ry="8" fill="#facc15"/><circle cx="24" cy="12" r="6.5" fill="#facc15"/><polygon points="30,11 36,13 30,15" fill="#f97316"/><circle cx="26" cy="11" r="1.3" fill="#0f172a"/></svg>`,
+  ball: `<svg viewBox="0 0 36 36" width="28" height="28"><circle cx="18" cy="18" r="13" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/><path d="M5 18 H31 M18 5 V31" stroke="#9a3412" stroke-width="1.3"/></svg>`,
+  flower: `<svg viewBox="0 0 36 36" width="28" height="28"><circle cx="18" cy="10" r="5" fill="#f472b6"/><circle cx="26" cy="16" r="5" fill="#f472b6"/><circle cx="23" cy="25" r="5" fill="#f472b6"/><circle cx="13" cy="25" r="5" fill="#f472b6"/><circle cx="10" cy="16" r="5" fill="#f472b6"/><circle cx="18" cy="18" r="5" fill="#facc15"/></svg>`,
+  cookie: `<svg viewBox="0 0 36 36" width="28" height="28"><circle cx="18" cy="18" r="13" fill="#d97706"/><circle cx="13" cy="13" r="2" fill="#78350f"/><circle cx="22" cy="15" r="2" fill="#78350f"/><circle cx="16" cy="23" r="2" fill="#78350f"/><circle cx="23" cy="22" r="1.6" fill="#78350f"/></svg>`
+};
+
+function getIconSvg(key) {
+  return SVG_ICONS[key] || SVG_ICONS.apple;
+}
+
+function renderIconGrid(iconKey, count, perRow = 5, crossed = 0) {
+  let html = `<div style="display:inline-grid; grid-template-columns:repeat(${perRow}, auto); gap:4px 6px; align-items:center;">`;
+  for (let i = 0; i < count; i++) {
+    const isCrossed = i >= (count - crossed);
+    html += `<span style="position:relative; display:inline-flex; align-items:center; justify-content:center;">
+      ${getIconSvg(iconKey)}
+      ${isCrossed ? `<svg viewBox="0 0 36 36" width="30" height="30" style="position:absolute; inset:0;"><line x1="5" y1="5" x2="31" y2="31" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/><line x1="31" y1="5" x2="5" y2="31" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/></svg>` : ''}
+    </span>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+/**
+ * Workbook-accurate Analog Clock SVG
+ * - Blue outer rim (#60a5fa), 60 minute ticks, 12 bold hour ticks, crisp 1-12 numbers
+ * - Red short hour hand (#dc2626), Blue long minute hand (#0284c7)
+ * - Supports blankNums array for Unit 9 clock-fill exercises!
+ */
+function renderClockSvg(hour, minute = 0, size = 128, blankNums = [], showAns = false) {
+  const cx = 100, cy = 100, r = 88;
+  let ticks = '';
+  for (let i = 0; i < 60; i++) {
+    const angle = (i * 6 - 90) * Math.PI / 180;
+    const isMajor = i % 5 === 0;
+    const r1 = isMajor ? r - 11 : r - 6;
+    const r2 = r - 1;
+    const x1 = cx + r1 * Math.cos(angle);
+    const y1 = cy + r1 * Math.sin(angle);
+    const x2 = cx + r2 * Math.cos(angle);
+    const y2 = cy + r2 * Math.sin(angle);
+    ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isMajor ? '#1e293b' : '#64748b'}" stroke-width="${isMajor ? 2.6 : 1.2}" stroke-linecap="round"/>`;
+  }
+
+  let nums = '';
+  for (let n = 1; n <= 12; n++) {
+    const angle = (n * 30 - 90) * Math.PI / 180;
+    const nr = r - 25;
+    const x = cx + nr * Math.cos(angle);
+    const y = cy + nr * Math.sin(angle);
+    if (blankNums.includes(n)) {
+      nums += `<rect x="${(x - 13).toFixed(1)}" y="${(y - 12).toFixed(1)}" width="26" height="24" rx="5" fill="#fff" stroke="#475569" stroke-width="1.8"/>`;
+      if (showAns) {
+        nums += `<text x="${x.toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="900" fill="#dc2626">${n}</text>`;
+      }
+    } else {
+      nums += `<text x="${x.toFixed(1)}" y="${(y + 6.5).toFixed(1)}" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">${n}</text>`;
+    }
+  }
+
+  // Hand angles (12 o'clock is -90 deg)
+  const hAngle = (((hour % 12) + minute / 60) * 30 - 90) * Math.PI / 180;
+  const mAngle = (minute * 6 - 90) * Math.PI / 180;
+
+  const hx = cx + 44 * Math.cos(hAngle);
+  const hy = cy + 44 * Math.sin(hAngle);
+  const mx = cx + 66 * Math.cos(mAngle);
+  const my = cy + 66 * Math.sin(mAngle);
+
+  return `<svg viewBox="0 0 200 200" width="${size}" height="${size}" style="display:inline-block; vertical-align:middle;">
+    <circle cx="100" cy="100" r="95" fill="#60a5fa" />
+    <circle cx="100" cy="100" r="88" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+    ${ticks}
+    ${nums}
+    <!-- Long minute hand (blue) -->
+    <line x1="100" y1="100" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- Short hour hand (red) -->
+    <line x1="100" y1="100" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#dc2626" stroke-width="6.5" stroke-linecap="round"/>
+    <circle cx="100" cy="100" r="6" fill="#0f172a"/>
+  </svg>`;
+}
+
+/**
+ * Queue Lineup SVG for Unit 6 (排在第幾個)
+ */
+function renderQueueSvg(total, targetPos, targetName) {
+  const colors = ['#f97316','#3b82f6','#10b981','#ec4899','#8b5cf6','#eab308','#06b6d4','#ef4444'];
+  let items = '';
+  for (let i = 1; i <= total; i++) {
+    const isTarget = i === targetPos;
+    const isFirst = i === 1;
+    const c = colors[(i - 1) % colors.length];
+    items += `<div style="display:flex; flex-direction:column; align-items:center; width:36px;">
+      <div style="height:22px; font-size:11px; font-weight:800; color:${isTarget ? '#dc2626' : '#2563eb'}; white-space:nowrap;">
+        ${isFirst ? '🚩第1個' : (isTarget ? `⬇${targetName}` : '')}
+      </div>
+      <svg viewBox="0 0 36 46" width="30" height="38">
+        <circle cx="18" cy="12" r="8" fill="${isTarget ? '#fef08a' : '#fed7aa'}" stroke="${isTarget ? '#dc2626' : '#78350f'}" stroke-width="${isTarget ? 2.2 : 1.2}"/>
+        <circle cx="15" cy="11" r="1.2" fill="#1e293b"/><circle cx="21" cy="11" r="1.2" fill="#1e293b"/>
+        <path d="M15 15 Q18 17.5 21 15" stroke="#1e293b" stroke-width="1.2" fill="none"/>
+        <rect x="10" y="21" width="16" height="15" rx="5" fill="${c}"/>
+        <line x1="14" y1="36" x2="14" y2="44" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="22" y1="36" x2="22" y2="44" stroke="#334155" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+    </div>`;
+  }
+  return `<div style="display:flex; flex-wrap:wrap; gap:4px; align-items:flex-end; padding:8px 10px; background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0;">${items}</div>`;
+}
+
+// =========================================================
+// 2. OFFLINE SMART GENERATOR (Textbook & Workbook Faithful)
+// =========================================================
+
+const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+
+const NAMES = ['小華','品貞','小志','家雯','冠文','佳惠','恩宇','怡君','品安','凱恩','詠安','子晴','建宇','思綺','凱辰','承皓'];
+const COUNT_ITEMS = [
+  { key:'apple', name:'蘋果', unit:'個' },
+  { key:'orange', name:'橘子', unit:'個' },
+  { key:'star', name:'海星', unit:'隻' },
+  { key:'fish', name:'小魚', unit:'隻' },
+  { key:'turtle', name:'烏龜', unit:'隻' },
+  { key:'leaf', name:'樹葉', unit:'片' },
+  { key:'balloon', name:'氣球', unit:'顆' },
+  { key:'pencil', name:'鉛筆', unit:'枝' },
+  { key:'duck', name:'玩具鴨', unit:'隻' },
+  { key:'ball', name:'籃球', unit:'顆' },
+  { key:'flower', name:'花朵', unit:'朵' },
+  { key:'cookie', name:'餅乾', unit:'片' }
+];
+
+function genQuestionByType(type, diff = 'standard') {
+  const maxU6 = diff === 'easy' ? 20 : 30;
+  const minU6 = diff === 'easy' ? 11 : 15;
+
+  switch (type) {
+    // -------- UNIT 6 --------
+    case 'u6_seq': {
+      const makeRow = (asc) => {
+        const start = asc ? randInt(8, maxU6 - 6) : randInt(16, maxU6);
+        const nums = Array.from({length: 7}, (_, i) => asc ? start + i : start - i);
+        const hiddenIdx = shuffle([0,1,2,3,4,5,6]).slice(0, diff === 'easy' ? 3 : 4);
+        return { nums, hiddenIdx };
+      };
+      return {
+        unit: 6, type, title: '按照順序填填看。',
+        data: { rows: [makeRow(true), makeRow(false)] }
+      };
+    }
+
+    case 'u6_count10': {
+      const items = shuffle(COUNT_ITEMS).slice(0, 2).map(it => ({
+        icon: it.key, name: it.name, unit: it.unit,
+        count: randInt(minU6, maxU6)
+      }));
+      return {
+        unit: 6, type, title: '10個、10個圈起來，數一數，再寫出數量。',
+        data: { items }
+      };
+    }
+
+    case 'u6_plusminus1': {
+      const it = pick(COUNT_ITEMS);
+      const isAdd = Math.random() > 0.5;
+      const base = isAdd ? randInt(18, 28) : randInt(20, 30);
+      return {
+        unit: 6, type, title: '數一數，再填填看。',
+        data: {
+          icon: it.key, name: it.name, unit: it.unit,
+          base, isAdd,
+          step1: isAdd ? base + 1 : base - 1,
+          step2: isAdd ? base + 2 : base - 2
+        }
+      };
+    }
+
+    case 'u6_draw_o': {
+      const n1 = randInt(13, 19);
+      const n2 = randInt(21, maxU6);
+      return {
+        unit: 6, type, title: '畫 ○ 表示數量。（10個一排）',
+        data: { targets: [n1, n2] }
+      };
+    }
+
+    case 'u6_ordinal': {
+      const total = randInt(11, 16);
+      const pos = randInt(4, total - 3);
+      const name = pick(NAMES);
+      const name2 = pick(NAMES.filter(n => n !== name));
+      const before2 = randInt(12, maxU6 - 1);
+      return {
+        unit: 6, type, title: '看圖和題意回答問題。',
+        data: { total, pos, name, name2, before2 }
+      };
+    }
+
+    case 'u6_compare_num': {
+      const pairs = [];
+      for (let i = 0; i < 3; i++) {
+        let a = randInt(8, maxU6), b = randInt(8, maxU6);
+        while (a === b) b = randInt(8, maxU6);
+        pairs.push([a, b]);
+      }
+      return {
+        unit: 6, type, title: '大的數畫 ○，小的數打 ×。',
+        data: { pairs }
+      };
+    }
+
+    case 'u6_compare_word': {
+      const kids = randInt(14, maxU6);
+      const cups = randInt(12, maxU6);
+      const finalCups = cups === kids ? kids - 2 : cups;
+      const scenario = pick([
+        { item:'杯果汁', act:'老師倒了', verb:'一個人分 1 杯果汁，果汁夠不夠？' },
+        { item:'把剪刀', act:'美勞課準備了', verb:'一個人拿 1 把剪刀，剪刀夠不夠？' },
+        { item:'塊蛋糕', act:'媽媽準備了', verb:'一個人吃 1 塊蛋糕，蛋糕夠不夠？' },
+        { item:'本故事書', act:'圖書角有', verb:'一個人看 1 本故事書，書夠不夠？' }
+      ]);
+      return {
+        unit: 6, type, title: '比比看，在 □ 裡畫 ○。',
+        data: {
+          text: `${scenario.act} ${finalCups} ${scenario.item}給 ${kids} 個小朋友，${scenario.verb}`,
+          enough: finalCups >= kids
+        }
+      };
+    }
+
+    // -------- UNIT 7 --------
+    case 'u7_pic_add': {
+      const items = shuffle(COUNT_ITEMS).slice(0, 2).map(it => {
+        const a = randInt(2, 6);
+        const b = randInt(1, 10 - a);
+        return { icon: it.key, name: it.name, a, b };
+      });
+      return {
+        unit: 7, type, title: '合起來是多少？用算式記記看。',
+        data: { items }
+      };
+    }
+
+    case 'u7_word_add': {
+      const templates = [
+        () => { const a = randInt(1,6), b = randInt(1, 10-a); return { text:`盒子裡有 ${a} 顆牛奶糖和 ${b} 顆草莓糖，合起來有幾顆糖？`, a, b, unit:'顆糖' }; },
+        () => { const a = randInt(2,5), b = randInt(1, 10-a); return { text:`農場裡有 ${a} 隻黑羊和 ${b} 隻白羊，合起來有幾隻羊？`, a, b, unit:'隻羊' }; },
+        () => { const a = randInt(2,6), b = randInt(1, 10-a); const n = pick(NAMES); return { text:`${n}先讀了 ${a} 頁故事書，後來又讀了 ${b} 頁，${n}共讀了幾頁故事書？`, a, b, unit:'頁故事書' }; },
+        () => { const a = randInt(1,5), b = a; return { text:`操場上有 ${a} 個人在跑步，有 ${b} 個人在玩球，操場上共有幾個人？`, a, b, unit:'個人' }; },
+        () => { const a = randInt(1,9), b = 10 - a; const n = pick(NAMES); return { text:`${n}的左手拿 ${a} 個花片，右手拿 ${b} 個花片，${n}共拿了幾個花片？`, a, b, unit:'個花片' }; },
+        () => { const a = randInt(2,7), b = randInt(1, 10-a); return { text:`倉庫原有 ${a} 袋小米，哥哥又拿來 ${b} 袋，倉庫現在有幾袋小米？`, a, b, unit:'袋小米' }; }
+      ];
+      const chosen = shuffle(templates).slice(0, 2).map(fn => fn());
+      return {
+        unit: 7, type, title: '用算式記記看。（加法應用題）',
+        data: { items: chosen }
+      };
+    }
+
+    case 'u7_calc_add': {
+      const eqs = [];
+      // Include one with 0 like workbook p.67
+      const z = randInt(3, 9);
+      eqs.push(Math.random() > 0.5 ? { a: z, b: 0 } : { a: 0, b: z });
+      // Include one summing to 10 like workbook p.69
+      const t = randInt(1, 9);
+      eqs.push({ a: t, b: 10 - t });
+      while (eqs.length < 4) {
+        const a = randInt(1, 7), b = randInt(1, 10 - a);
+        eqs.push({ a, b });
+      }
+      return {
+        unit: 7, type, title: '算算看。',
+        data: { eqs: shuffle(eqs) }
+      };
+    }
+
+    // -------- UNIT 8 --------
+    case 'u8_pic_sub': {
+      const items = shuffle(COUNT_ITEMS).slice(0, 2).map(it => {
+        const total = randInt(5, 10);
+        const take = randInt(1, total - 1);
+        return { icon: it.key, name: it.name, unit: it.unit, total, take };
+      });
+      return {
+        unit: 8, type, title: '剩下多少？看圖用算式記記看。',
+        data: { items }
+      };
+    }
+
+    case 'u8_word_sub': {
+      const templates = [
+        () => { const a = randInt(6,10), b = randInt(1, a-1); return { text:`一盒餅乾有 ${a} 片，弟弟吃了 ${b} 片，還剩下幾片餅乾？`, a, b, unit:'片餅乾' }; },
+        () => { const a = randInt(5,10), b = randInt(1, a-1); return { text:`水池裡有 ${a} 片葉子，撈走 ${b} 片後，水池裡還有幾片葉子？`, a, b, unit:'片葉子' }; },
+        () => { const a = randInt(5,9); return { text:`有 ${a} 瓶優酪乳，分給 ${a} 個小朋友，一個人分 1 瓶，還剩下幾瓶優酪乳？`, a, b:a, unit:'瓶優酪乳' }; },
+        () => { const a = randInt(6,10), b = randInt(2, a-1); return { text:`庭院裡有 ${a} 個盆栽，爸爸幫 ${b} 個盆栽澆水了，還沒澆水的盆栽有幾個？`, a, b, unit:'個盆栽' }; }
+      ];
+      const chosen = shuffle(templates).slice(0, 2).map(fn => fn());
+      return {
+        unit: 8, type, title: '用算式記記看。（減法應用題）',
+        data: { items: chosen }
+      };
+    }
+
+    case 'u8_diff_draw': {
+      const pairs = [
+        { aName:'紅蘋果', bName:'青蘋果', unit:'個', place:'桌上有' },
+        { aName:'紅蠟筆', bName:'藍蠟筆', unit:'枝', place:'筆筒裡有' },
+        { aName:'圓餅乾', bName:'方餅乾', unit:'片', place:'盤子裡有' },
+        { aName:'紅氣球', bName:'黃氣球', unit:'顆', place:'教室裡有' }
+      ];
+      const p = pick(pairs);
+      let a = randInt(3, 9), b = randInt(2, 9);
+      while (a === b) b = randInt(2, 9);
+      const askMore = Math.random() > 0.5;
+      const bigName = a > b ? p.aName : p.bName;
+      const smallName = a > b ? p.bName : p.aName;
+      const subject = askMore ? bigName : smallName;
+      const other = askMore ? smallName : bigName;
+      return {
+        unit: 8, type, title: '畫 ○ 做做看，並用算式記記看。',
+        data: {
+          text: `${p.place} ${a} ${p.unit}${p.aName}和 ${b} ${p.unit}${p.bName}，${subject}比${other}${askMore ? '多' : '少'}幾${p.unit}？`,
+          aName: p.aName, bName: p.bName, a, b,
+          big: Math.max(a, b), small: Math.min(a, b),
+          subject, askMore, unit: p.unit
+        }
+      };
+    }
+
+    case 'u8_calc_sub': {
+      const z = randInt(2, 9), s = randInt(2, 9);
+      const eqs = [
+        { a: z, b: 0 },
+        { a: s, b: s },
+        { a: randInt(6, 10), b: randInt(1, 5) },
+        { a: randInt(5, 9), b: randInt(1, 4) }
+      ];
+      return {
+        unit: 8, type, title: '算算看。',
+        data: { eqs: shuffle(eqs) }
+      };
+    }
+
+    case 'u8_choose_op': {
+      const isAdd1 = Math.random() > 0.5;
+      const a1 = randInt(4, 7), b1 = randInt(1, isAdd1 ? 10 - a1 : a1 - 1);
+      const q1 = isAdd1
+        ? { text:`花瓶裡，黃花有 ${a1} 朵，白花有 ${b1} 朵，花瓶裡共有幾朵花？`, a:a1, b:b1, op:'+', unit:'朵花' }
+        : { text:`公園裡有 ${a1} 隻小狗，${b1} 隻小狗離開後，公園裡還有幾隻小狗？`, a:a1, b:b1, op:'-', unit:'隻小狗' };
+      const isAdd2 = !isAdd1;
+      const a2 = randInt(5, 8), b2 = randInt(1, isAdd2 ? 10 - a2 : a2 - 1);
+      const q2 = isAdd2
+        ? { text:`弟弟有 ${a2} 張卡片，哥哥再給他 ${b2} 張，弟弟現在有幾張卡片？`, a:a2, b:b2, op:'+', unit:'張卡片' }
+        : { text:`盒子裡有 ${a2} 個小饅頭，早上吃掉 ${b2} 個後，還有幾個小饅頭？`, a:a2, b:b2, op:'-', unit:'個小饅頭' };
+      return {
+        unit: 8, type, title: '哪一個算式是對的？在 ○ 裡打 ✓，再算出答案。',
+        data: { items: [q1, q2] }
+      };
+    }
+
+    // -------- UNIT 9 --------
+    case 'u9_duration': {
+      const pool = [
+        { a:'洗手', b:'洗澡', longer:'b' },
+        { a:'吃一頓飯', b:'喝一口水', longer:'a' },
+        { a:'拍一張照片', b:'畫一張圖畫', longer:'b' },
+        { a:'坐電梯到 20 樓', b:'爬樓梯到 20 樓', longer:'b' },
+        { a:'把氣球吹大', b:'把氣球戳破', longer:'a' },
+        { a:'上一節數學課', b:'下課休息時間', longer:'a' }
+      ];
+      const chosen = shuffle(pool).slice(0, 3);
+      return {
+        unit: 9, type, title: '做哪一件事花的時間比較長？在 □ 裡畫 ○。',
+        data: { items: chosen }
+      };
+    }
+
+    case 'u9_clock_fill': {
+      const blanks = shuffle([1,2,3,4,5,6,7,8,9,10,11,12]).slice(0, 5);
+      const hr = randInt(1, 11);
+      return {
+        unit: 9, type, title: '看鐘面回答問題。',
+        data: { blanks, hr }
+      };
+    }
+
+    case 'u9_whole_hour': {
+      const scenarios = [
+        { period:'上午', hr: randInt(7, 10), act:'在跳繩' },
+        { period:'中午', hr: 12, act:'在吃午餐' },
+        { period:'下午', hr: randInt(2, 5), act:'在上鋼琴課' },
+        { period:'晚上', hr: randInt(6, 9), act:'在看故事書' }
+      ];
+      const name = pick(NAMES);
+      const items = shuffle(scenarios).slice(0, 2).map(s => ({ ...s, name }));
+      return {
+        unit: 9, type, title: '看圖填填看。（幾點鐘）',
+        data: { items }
+      };
+    }
+
+    case 'u9_half_hour': {
+      const scenarios = [
+        { period:'上午', hr: randInt(8, 10), act:'在寫作業' },
+        { period:'下午', hr: randInt(1, 5), act:'在看卡通' },
+        { period:'晚上', hr: randInt(6, 8), act:'吃完晚餐' }
+      ];
+      const name = pick(NAMES);
+      const items = shuffle(scenarios).slice(0, 2).map(s => ({ ...s, name }));
+      return {
+        unit: 9, type, title: '想一想，填填看。（幾點半）',
+        data: { items }
+      };
+    }
+
+    case 'u9_clock_match': {
+      const times = shuffle([
+        { hr: 2, min: 0 }, { hr: 6, min: 0 }, { hr: 9, min: 0 },
+        { hr: 11, min: 0 }, { hr: 3, min: 30 }, { hr: 7, min: 30 }, { hr: 10, min: 30 }
+      ]).slice(0, 3);
+      const rightOrder = shuffle(times.map((t, i) => ({ ...t, origIdx: i })));
+      return {
+        unit: 9, type, title: '是幾點幾分？把對應的鐘面連起來。',
+        data: { left: times, right: rightOrder }
+      };
+    }
+
+    case 'u9_clock_sort': {
+      const pool = [
+        { period:'上午', hr: 7, min: 30, orderVal: 7.5 },
+        { period:'上午', hr: 10, min: 30, orderVal: 10.5 },
+        { period:'下午', hr: 1, min: 30, orderVal: 13.5 },
+        { period:'下午', hr: 4, min: 30, orderVal: 16.5 }
+      ];
+      const shuffled = shuffle(pool);
+      const sortedVals = [...pool].map(x => x.orderVal).sort((a,b) => a - b);
+      shuffled.forEach(item => { item.rank = sortedVals.indexOf(item.orderVal) + 1; });
+      return {
+        unit: 9, type, title: '先寫出鐘面的時間，再按照時間的先後順序，在 ○ 填入 1、2、3、4。',
+        data: { clocks: shuffled }
+      };
+    }
+  }
+}
+
+const UNIT_TYPES = {
+  6: ['u6_seq', 'u6_count10', 'u6_plusminus1', 'u6_draw_o', 'u6_ordinal', 'u6_compare_num', 'u6_compare_word'],
+  7: ['u7_pic_add', 'u7_word_add', 'u7_calc_add'],
+  8: ['u8_pic_sub', 'u8_word_sub', 'u8_diff_draw', 'u8_calc_sub', 'u8_choose_op'],
+  9: ['u9_duration', 'u9_clock_fill', 'u9_whole_hour', 'u9_half_hour', 'u9_clock_match', 'u9_clock_sort']
+};
+
+// =========================================================
+// 3. WORKSHEET STATE & RENDERING
+// =========================================================
+
+let currentQuestions = [];
+
+function getSelectedUnits() {
+  return [6, 7, 8, 9].filter(u => document.getElementById(`chk-u${u}`).checked);
+}
+
+function generateOfflineQuestions() {
+  const units = getSelectedUnits();
+  if (!units.length) {
+    showStatus('請至少勾選一個單元！', 'error');
+    return [];
+  }
+  const count = parseInt(document.getElementById('qCount').value, 10);
+  const diff = document.getElementById('difficulty').value;
+
+  // Build a balanced pool across selected units without immediate repeats
+  const chosenTypes = [];
+  const unitQueues = {};
+  units.forEach(u => unitQueues[u] = shuffle(UNIT_TYPES[u]));
+
+  for (let i = 0; i < count; i++) {
+    const u = units[i % units.length];
+    if (unitQueues[u].length === 0) unitQueues[u] = shuffle(UNIT_TYPES[u]);
+    chosenTypes.push(unitQueues[u].pop());
+  }
+
+  return chosenTypes.map(t => genQuestionByType(t, diff));
+}
+
+function renderQuestionContent(q, showAns) {
+  const d = q.data;
+  const A = (val) => showAns ? `<span class="ans-text">${val}</span>` : '';
+
+  switch (q.type) {
+    case 'u6_seq':
+      return d.rows.map((row, rIdx) => `
+        <div class="seq-row">
+          <span class="sub-badge">${rIdx + 1}</span>
+          ${row.nums.map((n, i) => {
+            const hidden = row.hiddenIdx.includes(i);
+            return `${i > 0 ? '<span class="seq-arrow">─</span>' : ''}<div class="seq-bubble">${hidden ? A(n) : n}</div>`;
+          }).join('')}
+        </div>
+      `).join('');
+
+    case 'u6_count10':
+      return `<div class="sub-grid-2">
+        ${d.items.map((it, idx) => `
+          <div class="sub-item">
+            <div style="margin-bottom:6px;"><span class="sub-badge">${idx + 1}</span>數數看有幾${it.unit}${it.name}？</div>
+            <div style="margin:6px 0;">${renderIconGrid(it.icon, it.count, 5)}</div>
+            <div style="text-align:right; font-weight:700;">共有 <span class="blank-box">${A(it.count)}</span> ${it.unit}</div>
+          </div>
+        `).join('')}
+      </div>`;
+
+    case 'u6_plusminus1':
+      return `<div class="sub-item">
+        <div style="margin-bottom:8px;">${renderIconGrid(d.icon, d.base, 10)}</div>
+        <div style="line-height:2.2;">
+          全部有 <span class="blank-box">${A(d.base)}</span> ${d.unit}${d.name}，<br/>
+          ${d.isAdd ? `放進 1 ${d.unit}，共有` : `拿走 1 ${d.unit}，剩下`} <span class="blank-box">${A(d.step1)}</span> ${d.unit}${d.name}，<br/>
+          ${d.isAdd ? `再放進 1 ${d.unit}，共有` : `再拿走 1 ${d.unit}，剩下`} <span class="blank-box">${A(d.step2)}</span> ${d.unit}${d.name}。
+        </div>
+      </div>`;
+
+    case 'u6_draw_o':
+      return d.targets.map((num, idx) => {
+        const cells = Array.from({length: 30}, (_, i) => `<div class="draw-cell">${showAns && i < num ? '<span class="ans-text">○</span>' : ''}</div>`).join('');
+        return `<div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+          <div style="min-width:58px; background:#ffedd5; border:1.5px solid #fb923c; border-radius:8px; padding:14px 6px; text-align:center; font-size:20px; font-weight:900;">
+            <span class="sub-badge">${idx+1}</span>${num}
+          </div>
+          <div style="flex:1;"><div class="draw-grid">${cells}</div></div>
+        </div>`;
+      }).join('');
+
+    case 'u6_ordinal':
+      return `
+        ${renderQueueSvg(d.total, d.pos, d.name)}
+        <div style="margin-top:10px; line-height:2.1; font-size:16px;">
+          <div><span class="sub-badge">1</span>全部有 <span class="blank-box">${A(d.total)}</span> 個人在排隊。</div>
+          <div><span class="sub-badge">2</span>${d.name}排在第 <span class="blank-box">${A(d.pos)}</span> 個，她的前面有 <span class="blank-box">${A(d.pos - 1)}</span> 個人，後面有 <span class="blank-box">${A(d.total - d.pos)}</span> 個人。</div>
+          <div><span class="sub-badge">3</span>${d.name2}的前面排了 ${d.before2} 個人，他排在第 <span class="blank-box">${A(d.before2 + 1)}</span> 個。</div>
+        </div>`;
+
+    case 'u6_compare_num':
+      return `<div class="sub-grid-3">
+        ${d.pairs.map((p, idx) => `
+          <div>
+            <div style="margin-bottom:4px;"><span class="sub-badge">${idx+1}</span></div>
+            <div class="cmp-card">
+              <div class="cmp-top">${p[0]}</div>
+              <div class="cmp-top">${p[1]}</div>
+              <div class="cmp-bot">${A(p[0] > p[1] ? '○' : '×')}</div>
+              <div class="cmp-bot">${A(p[1] > p[0] ? '○' : '×')}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+
+    case 'u6_compare_word':
+      return `<div class="sub-item" style="font-size:16px;">
+        <div style="margin-bottom:10px;">${d.text}</div>
+        <div style="display:flex; gap:28px; align-items:center; padding-left:10px;">
+          <span><span class="blank-box">${A(d.enough ? '○' : '')}</span> 夠</span>
+          <span><span class="blank-box">${A(!d.enough ? '○' : '')}</span> 不夠</span>
+        </div>
+      </div>`;
+
+    case 'u7_pic_add':
+      return `<div class="sub-grid-2">
+        ${d.items.map((it, idx) => `
+          <div class="sub-item">
+            <div style="margin-bottom:8px;">
+              <span class="sub-badge">${idx+1}</span>
+              <span class="blank-box">${A(it.a)}</span> ＋ <span class="blank-box">${A(it.b)}</span> ＝ <span class="blank-box">${A(it.a + it.b)}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-top:6px;">
+              <div style="padding:6px; border:1px solid #cbd5e1; border-radius:8px; background:#fff;">${renderIconGrid(it.icon, it.a, Math.min(it.a, 4))}</div>
+              <span style="font-size:18px; font-weight:900; color:#16a34a;">＋</span>
+              <div style="padding:6px; border:1px solid #cbd5e1; border-radius:8px; background:#fff;">${renderIconGrid(it.icon, it.b, Math.min(it.b, 4))}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+
+    case 'u7_word_add':
+      return d.items.map((it, idx) => `
+        <div class="sub-item" style="margin-bottom:10px;">
+          <div><span class="sub-badge">${idx+1}</span>${it.text}</div>
+          <div class="eq-row">
+            <span class="eq-tag">算式</span>
+            <div class="eq-line">${A(`${it.a} ＋ ${it.b} ＝ ${it.a + it.b}`)}</div>
+          </div>
+          <div class="ans-row">答：<span class="blank-box">${A(it.a + it.b)}</span> ${it.unit}</div>
+        </div>
+      `).join('');
+
+    case 'u7_calc_add':
+      return `<div class="sub-grid-2">
+        ${d.eqs.map((e, idx) => `
+          <div class="sub-item" style="font-size:19px; font-weight:800;">
+            <span class="sub-badge">${idx+1}</span> ${e.a} ＋ ${e.b} ＝ <span class="blank-box">${A(e.a + e.b)}</span>
+          </div>
+        `).join('')}
+      </div>`;
+
+    case 'u8_pic_sub':
+      return `<div class="sub-grid-2">
+        ${d.items.map((it, idx) => `
+          <div class="sub-item">
+            <div style="margin-bottom:6px;"><span class="sub-badge">${idx+1}</span>原來有 ${it.total} ${it.unit}，拿走 ${it.take} ${it.unit}，剩下幾${it.unit}${it.name}？</div>
+            <div style="margin:6px 0;">${renderIconGrid(it.icon, it.total, 5, it.take)}</div>
+            <div class="eq-row">
+              <span class="eq-tag">算式</span>
+              <div class="eq-line">${A(`${it.total} － ${it.take} ＝ ${it.total - it.take}`)}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+
+    case 'u8_word_sub':
+      return d.items.map((it, idx) => `
+        <div class="sub-item" style="margin-bottom:10px;">
+          <div><span class="sub-badge">${idx+1}</span>${it.text}</div>
+          <div class="eq-row">
+            <span class="eq-tag">算式</span>
+            <div class="eq-line">${A(`${it.a} － ${it.b} ＝ ${it.a - it.b}`)}</div>
+          </div>
+          <div class="ans-row">答：剩下 <span class="blank-box">${A(it.a - it.b)}</span> ${it.unit}</div>
+        </div>
+      `).join('');
+
+    case 'u8_diff_draw': {
+      const circles = (n) => Array.from({length: n}, () => '<span class="ans-text" style="font-size:19px; margin-right:6px;">○</span>').join('');
+      return `<div class="sub-item">
+        <div>${d.text}</div>
+        <div class="diff-box">
+          <div class="diff-row"><div class="diff-label">${d.aName}</div><div>${showAns ? circles(d.a) : ''}</div></div>
+          <div class="diff-row"><div class="diff-label">${d.bName}</div><div>${showAns ? circles(d.b) : ''}</div></div>
+        </div>
+        <div class="eq-row">
+          <span class="eq-tag">算式</span>
+          <div class="eq-line">${A(`${d.big} － ${d.small} ＝ ${d.big - d.small}`)}</div>
+        </div>
+        <div class="ans-row">答：${d.subject}${d.askMore ? '多' : '少'} <span class="blank-box">${A(d.big - d.small)}</span> ${d.unit}</div>
+      </div>`;
+    }
+
+    case 'u8_calc_sub':
+      return `<div class="sub-grid-2">
+        ${d.eqs.map((e, idx) => `
+          <div class="sub-item" style="font-size:19px; font-weight:800;">
+            <span class="sub-badge">${idx+1}</span> ${e.a} － ${e.b} ＝ <span class="blank-box">${A(e.a - e.b)}</span>
+          </div>
+        `).join('')}
+      </div>`;
+
+    case 'u8_choose_op':
+      return d.items.map((it, idx) => {
+        const addAns = it.a + it.b, subAns = it.a - it.b;
+        const finalAns = it.op === '+' ? addAns : subAns;
+        return `<div class="sub-item" style="margin-bottom:10px;">
+          <div><span class="sub-badge">${idx+1}</span>${it.text}</div>
+          <div class="op-options">
+            <div class="op-pill"><span class="blank-circle">${A(it.op === '+' ? '✓' : '')}</span> ${it.a} ＋ ${it.b} ＝ <span class="blank-box">${A(it.op === '+' ? addAns : '')}</span></div>
+            <div class="op-pill"><span class="blank-circle">${A(it.op === '-' ? '✓' : '')}</span> ${it.a} － ${it.b} ＝ <span class="blank-box">${A(it.op === '-' ? subAns : '')}</span></div>
+          </div>
+          <div class="ans-row">答：<span class="blank-box">${A(finalAns)}</span> ${it.unit}</div>
+        </div>`;
+      }).join('');
+
+    case 'u9_duration':
+      return d.items.map((it, idx) => `
+        <div class="sub-item" style="display:flex; align-items:center; gap:24px; margin-bottom:8px; flex-wrap:wrap;">
+          <span class="sub-badge">${idx+1}</span>
+          <span><span class="blank-box">${A(it.longer === 'a' ? '○' : '')}</span> ${it.a}</span>
+          <span><span class="blank-box">${A(it.longer === 'b' ? '○' : '')}</span> ${it.b}</span>
+        </div>
+      `).join('');
+
+    case 'u9_clock_fill':
+      return `<div style="display:flex; align-items:center; gap:22px; flex-wrap:wrap;">
+        <div>${renderClockSvg(d.hr, 0, 150, d.blanks, showAns)}</div>
+        <div style="flex:1; min-width:220px; line-height:2.1; font-size:16px;">
+          <div><span class="sub-badge">1</span>在鐘面的 □ 裡填入正確的數字。</div>
+          <div><span class="sub-badge">2</span>哪一根指針走得比較快？在 □ 裡畫 ○。</div>
+          <div style="padding-left:28px; display:flex; gap:20px;">
+            <span><span class="blank-box">${A('○')}</span> 長針</span>
+            <span><span class="blank-box"></span> 短針</span>
+          </div>
+        </div>
+      </div>`;
+
+    case 'u9_whole_hour':
+      return `<div class="sub-grid-2">
+        ${d.items.map((it, idx) => `
+          <div class="sub-item" style="display:flex; align-items:center; gap:12px;">
+            ${renderClockSvg(it.hr, 0, 108)}
+            <div style="line-height:2; font-size:15px;">
+              <div><span class="sub-badge">${idx+1}</span>${it.name}${it.act}，</div>
+              <div>短針指著 <span class="blank-box">${A(it.hr)}</span>，</div>
+              <div>長針指著 <span class="blank-box">${A(12)}</span>，</div>
+              <div>是${it.period} <span class="blank-box">${A(it.hr)}</span> 點鐘。</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+
+    case 'u9_half_hour':
+      return `<div class="sub-grid-2">
+        ${d.items.map((it, idx) => {
+          const nextHr = it.hr === 12 ? 1 : it.hr + 1;
+          return `<div class="sub-item" style="display:flex; align-items:center; gap:12px;">
+            ${renderClockSvg(it.hr, 30, 108)}
+            <div style="line-height:2; font-size:15px;">
+              <div><span class="sub-badge">${idx+1}</span>${it.name}${it.act}，</div>
+              <div>短針指在 <span class="blank-box">${A(it.hr)}</span> 和 <span class="blank-box">${A(nextHr)}</span> 的中間，</div>
+              <div>長針指著 <span class="blank-box">${A(6)}</span>，</div>
+              <div>是${it.period} <span class="blank-box">${A(it.hr)}</span> 點半。</div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>`;
+
+    case 'u9_clock_match': {
+      const fmtTime = (t) => t.min === 30 ? `${t.hr} 點半` : `${t.hr} 點鐘`;
+      return `<div class="match-grid">
+        ${d.left.map((lt, idx) => {
+          const rt = d.right[idx];
+          const ansLetter = ['甲','乙','丙'][d.right.findIndex(r => r.origIdx === idx)];
+          return `
+            <div class="match-left">
+              ${renderClockSvg(lt.hr, lt.min, 96)}
+              <span class="dot"></span>
+            </div>
+            <div style="text-align:center; font-size:13px; color:#dc2626; font-weight:800;">
+              ${showAns ? `──▶ (${ansLetter})` : ''}
+            </div>
+            <div class="match-right">
+              <span class="dot"></span>
+              <div class="time-pill">${showAns ? `(${['甲','乙','丙'][idx]}) ` : ''}${fmtTime(rt)}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>`;
+    }
+
+    case 'u9_clock_sort':
+      return `<div class="sub-grid-4">
+        ${d.clocks.map((c) => `
+          <div class="sub-item" style="text-align:center; padding:10px 6px;">
+            ${renderClockSvg(c.hr, c.min, 98)}
+            <div style="margin-top:8px; font-size:14px; font-weight:700;">
+              ${c.period} <span class="blank-box" style="min-width:30px; height:26px;">${A(c.hr)}</span> 點半
+            </div>
+            <div style="margin-top:6px;">
+              順序：<span class="blank-circle">${A(c.rank)}</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+
+    // Fallback for custom AI text questions
+    default:
+      return `<div class="sub-item" style="font-size:16px;">
+        <div>${d.text || ''}</div>
+        ${d.equation ? `<div class="eq-row"><span class="eq-tag">算式</span><div class="eq-line">${A(d.equation)}</div></div>` : ''}
+        <div class="ans-row">答：<span class="blank-box">${A(d.answer || '')}</span> ${d.unit || ''}</div>
+      </div>`;
+  }
+}
+
+function buildSheetHtml(showAns, includeToolbar = true) {
+  const title = document.getElementById('sheetTitleInput').value.trim() || '國小數學練習單';
+  const sub = document.getElementById('sheetSubInput').value.trim();
+  const unitNames = { 6:'單元6・30以內的數', 7:'單元7・10以內的加法', 8:'單元8・10以內的減法', 9:'單元9・幾點鐘' };
+
+  const header = `
+    <div class="sheet-header">
+      <div class="sheet-title-row">
+        <div>
+          <h2 class="sheet-title">${escapeHtml(title)}${showAns ? '<span class="ans-banner">教師解答卷</span>' : ''}</h2>
+          <div class="sheet-subtitle">${escapeHtml(sub)}</div>
+        </div>
+        <div class="score-box">
+          <span>得分</span>
+          <span style="color:#94a3b8; font-size:11px;">/ 100</span>
+        </div>
+      </div>
+      <div class="student-info">
+        <span>班級：<span class="info-line" style="min-width:56px;"></span> 年 <span class="info-line" style="min-width:44px;"></span> 班</span>
+        <span>座號：<span class="info-line" style="min-width:48px;"></span></span>
+        <span>姓名：<span class="info-line" style="min-width:110px;"></span></span>
+        <span>日期：<span class="info-line" style="min-width:84px;"></span></span>
+      </div>
+    </div>
+  `;
+
+  const body = currentQuestions.map((q, idx) => `
+    <section class="q-section">
+      ${includeToolbar ? `<div class="q-tools no-print">
+        <button onclick="rerollQuestion(${idx})" title="重新產生這一題">🔄 換一題</button>
+        <button onclick="deleteQuestion(${idx})" title="刪除這一題">🗑️ 刪除</button>
+      </div>` : ''}
+      <div class="q-header">
+        <span class="q-num bg-u${q.unit}">${idx + 1}</span>
+        <span>${escapeHtml(q.title)}</span>
+        <span class="unit-tag">${unitNames[q.unit] || '數學練習'}</span>
+      </div>
+      ${renderQuestionContent(q, showAns)}
+    </section>
+  `).join('');
+
+  return header + body;
+}
+
+function renderWorksheet() {
+  const showAns = document.getElementById('showAnswers').checked;
+  const paper = document.getElementById('worksheetPaper');
+  paper.innerHTML = buildSheetHtml(showAns, true);
+  if (window.ZY) window.ZY.annotateElement(paper);
+  toggleZhuyinSheet();
+}
+
+function toggleZhuyinSheet() {
+  const on = document.getElementById('showZhuyin')?.checked ?? true;
+  document.getElementById('worksheetPaper').classList.toggle('no-zy-show', !on);
+}
+
+function rerollQuestion(idx) {
+  const q = currentQuestions[idx];
+  const diff = document.getElementById('difficulty').value;
+  currentQuestions[idx] = genQuestionByType(q.type, diff);
+  renderWorksheet();
+}
+
+function deleteQuestion(idx) {
+  currentQuestions.splice(idx, 1);
+  renderWorksheet();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+// =========================================================
+// 4. REAL AI GENERATION (Gemini / OpenAI / Prompt Copy)
+// =========================================================
+
+function buildAiPrompt() {
+  const units = getSelectedUnits();
+  const count = parseInt(document.getElementById('qCount').value, 10);
+  const diff = document.getElementById('difficulty').value;
+  const theme = (document.getElementById('aiTheme')?.value || '').trim();
+
+  const diffMap = { easy:'基礎暖身（數字較小、題意簡單）', standard:'課本習作標準難度', challenge:'生活素養進階應用（不超綱）' };
+  const unitDesc = {
+    6: '第6單元「30以內的數」(u6_seq順序填空, u6_count10數到30, u6_compare_num比大小, u6_compare_word夠不夠應用題, u6_ordinal排第幾個)',
+    7: '第7單元「10以內的加法」(u7_word_add生活應用題和<=10, u7_calc_add含0的加法與合十計算)',
+    8: '第8單元「10以內的減法」(u8_word_sub剩下多少生活題, u8_diff_draw多多少少多少畫○比較, u8_choose_op加加減減選對的算式)',
+    9: '第9單元「幾點鐘」(u9_duration時間長短比較, u9_whole_hour整點鐘面, u9_half_hour半點鐘面, u9_clock_sort四個半點鐘面先後排序)'
+  };
+
+  return `你是一位台灣國小一年級數學老師，請依據 108 課綱國小數學一年級上學期課本與習作的風格，設計 ${count} 大題練習題。
+【出題範圍】
+${units.map(u => '- ' + unitDesc[u]).join('\n')}
+【難度】${diffMap[diff]}
+${theme ? `【生活情境主題偏好】請多融入「${theme}」的可愛生活情境！` : '【生活情境】請使用一年級小朋友熟悉的生活情境（校園、公園、文具、零食、動物、家庭）。'}
+
+【嚴格輸出格式】請只回傳純 JSON（不要加 markdown 以外的說明文字），格式為 {"questions": [ ... ]}，每題必須符合以下其中一種結構：
+1. u6_seq: {"unit":6,"type":"u6_seq","title":"按照順序填填看。","data":{"rows":[{"nums":[12,13,14,15,16,17,18],"hiddenIdx":[1,3,5]},{"nums":[28,27,26,25,24,23,22],"hiddenIdx":[1,2,5]}]}}
+2. u6_compare_word: {"unit":6,"type":"u6_compare_word","title":"比比看，在 □ 裡畫 ○。","data":{"text":"老師準備了 16 杯豆漿給 20 個小朋友，一個人分 1 杯，夠不夠？","enough":false}}
+3. u6_compare_num: {"unit":6,"type":"u6_compare_num","title":"大的數畫 ○，小的數打 ×。","data":{"pairs":[[28,23],[14,19],[30,27]]}}
+4. u7_word_add: {"unit":7,"type":"u7_word_add","title":"用算式記記看。","data":{"items":[{"text":"...","a":4,"b":5,"unit":"顆糖"},{"text":"...","a":3,"b":7,"unit":"枝筆"}]}} (務必滿足 a+b <= 10)
+5. u8_word_sub: {"unit":8,"type":"u8_word_sub","title":"用算式記記看。","data":{"items":[{"text":"...","a":9,"b":3,"unit":"片餅乾"},{"text":"...","a":8,"b":8,"unit":"瓶牛奶"}]}} (務必滿足 0 <= b <= a <= 10)
+6. u8_diff_draw: {"unit":8,"type":"u8_diff_draw","title":"畫 ○ 做做看，並用算式記記看。","data":{"text":"盤子裡有 8 個紅番茄和 5 個黃番茄，紅番茄比黃番茄多幾個？","aName":"紅番茄","bName":"黃番茄","a":8,"b":5,"big":8,"small":5,"subject":"紅番茄","askMore":true,"unit":"個"}}
+7. u8_choose_op: {"unit":8,"type":"u8_choose_op","title":"哪一個算式是對的？在 ○ 裡打 ✓，再算出答案。","data":{"items":[{"text":"...","a":6,"b":3,"op":"+","unit":"朵花"},{"text":"...","a":9,"b":4,"op":"-","unit":"隻小鳥"}]}}
+8. u9_duration: {"unit":9,"type":"u9_duration","title":"做哪一件事花的時間比較長？在 □ 裡畫 ○。","data":{"items":[{"a":"刷牙","b":"看一場電影","longer":"b"},{"a":"吃午餐","b":"打一個噴嚏","longer":"a"}]}}
+9. u9_whole_hour: {"unit":9,"type":"u9_whole_hour","title":"看圖填填看。（幾點鐘）","data":{"items":[{"period":"上午","hr":9,"act":"在畫畫","name":"小華"},{"period":"下午","hr":3,"act":"在踢球","name":"小華"}]}}
+10. u9_half_hour: {"unit":9,"type":"u9_half_hour","title":"想一想，填填看。（幾點半）","data":{"items":[{"period":"上午","hr":8,"act":"開始早自習","name":"品貞"},{"period":"晚上","hr":7,"act":"在寫功課","name":"品貞"}]}}
+
+請確保所有算數正確、用字淺白適合台灣小一學生，使用繁體中文。`;
+}
+
+async function generateWorksheet() {
+  const mode = document.getElementById('aiMode').value;
+  const units = getSelectedUnits();
+  if (!units.length) {
+    showStatus('請至少勾選一個單元！', 'error');
+    return;
+  }
+
+  if (mode === 'offline') {
+    currentQuestions = generateOfflineQuestions();
+    renderWorksheet();
+    showStatus(`✅ 已使用課本習作智慧引擎產生 ${currentQuestions.length} 大題！`, 'ok');
+    return;
+  }
+
+  const apiKey = document.getElementById('apiKey').value.trim();
+  const model = document.getElementById('apiModel').value.trim();
+  if (!apiKey) {
+    showStatus('⚠️ 請先填入 API Key，或切換回「免金鑰・智慧生題」模式。', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('generateBtn');
+  btn.disabled = true;
+  btn.textContent = '🤖 AI 正在依據課本習作風格出題中...';
+  showStatus('⏳ 正在連線 AI 生成專屬練習題，請稍候...', 'info');
+
+  try {
+    const prompt = buildAiPrompt();
+    let rawText = '';
+
+    if (mode === 'gemini') {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model || 'gemini-2.5-flash')}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.85 }
+        })
+      });
+      if (!res.ok) throw new Error(`Gemini API 錯誤 (${res.status}): ${await res.text()}`);
+      const json = await res.json();
+      rawText = json.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    } else {
+      const base = (document.getElementById('apiBaseUrl').value.trim() || 'https://api.openai.com/v1').replace(/\/$/, '');
+      const res = await fetch(`${base}/chat/completions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+        body: JSON.stringify({
+          model: model || 'gpt-4o-mini',
+          messages: [{ role: 'user', content: prompt }],
+          temperature: 0.85
+        })
+      });
+      if (!res.ok) throw new Error(`OpenAI API 錯誤 (${res.status}): ${await res.text()}`);
+      const json = await res.json();
+      rawText = json.choices?.[0]?.message?.content || '';
+    }
+
+    const parsed = extractJsonObject(rawText);
+    if (!parsed?.questions?.length) throw new Error('AI 回傳格式缺少 questions 陣列');
+    currentQuestions = parsed.questions;
+    renderWorksheet();
+    showStatus(`🎉 AI 生題成功！共產生 ${currentQuestions.length} 大題課本風格練習題。`, 'ok');
+  } catch (err) {
+    console.error(err);
+    showStatus(`❌ AI 生題失敗：${err.message}（可改用「免金鑰智慧生題」或「複製提示詞」）`, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '✨ AI 立即生題（產生新練習單）';
+  }
+}
+
+function extractJsonObject(text) {
+  const cleaned = text.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  if (start === -1 || end === -1) throw new Error('找不到有效的 JSON 內容');
+  return JSON.parse(cleaned.slice(start, end + 1));
+}
+
+// =========================================================
+// 5. EXPORT: PRINT / PDF / WORD (.doc with PNG clocks) / HTML
+// =========================================================
+
+function printWorksheet(withAnswerPage) {
+  const paper = document.getElementById('worksheetPaper');
+  const originalHtml = paper.innerHTML;
+  const showAns = document.getElementById('showAnswers').checked;
+
+  if (withAnswerPage) {
+    paper.innerHTML = buildSheetHtml(false, false) +
+      `<div class="answer-page-break">${buildSheetHtml(true, false)}</div>`;
+  } else {
+    paper.innerHTML = buildSheetHtml(showAns, false);
+  }
+  if (window.ZY) window.ZY.annotateElement(paper);
+
+  setTimeout(() => {
+    window.print();
+    paper.innerHTML = originalHtml;
+  }, 120);
+}
+
+async function svgToPngDataUrl(svgEl) {
+  return new Promise((resolve) => {
+    try {
+      const clone = svgEl.cloneNode(true);
+      if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      const w = parseInt(clone.getAttribute('width') || 100, 10);
+      const h = parseInt(clone.getAttribute('height') || 100, 10);
+      const xml = new XMLSerializer().serializeToString(clone);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = w * 2;
+        canvas.height = h * 2;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(2, 2);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve({ url: canvas.toDataURL('image/png'), w, h });
+      };
+      img.onerror = () => resolve(null);
+      img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    } catch {
+      resolve(null);
+    }
+  });
+}
+
+async function downloadPDF(withAnswerPage = false) {
+  if (typeof html2pdf === 'undefined') {
+    showStatus('⚠️ PDF 模組載入中，將改用系統列印另存 PDF。', 'info');
+    printWorksheet(withAnswerPage);
+    return;
+  }
+  showStatus('⏳ 正在產生高畫質 A4 PDF 檔案（含注音與時鐘圖形），請稍候...', 'info');
+  const showAns = document.getElementById('showAnswers').checked;
+  const showZy = document.getElementById('showZhuyin')?.checked ?? true;
+  const useKai = document.getElementById('useKaiFont')?.checked ?? false;
+
+  const wrapper = document.createElement('div');
+  wrapper.style.position = 'fixed';
+  wrapper.style.left = '-99999px';
+  wrapper.style.top = '0';
+  wrapper.style.width = '760px';
+  wrapper.style.background = '#ffffff';
+  wrapper.style.padding = '12px 18px';
+  wrapper.className = `paper ${useKai ? 'font-kai' : ''} ${showZy ? '' : 'no-zy-show'}`;
+  wrapper.style.boxShadow = 'none';
+  wrapper.style.minHeight = 'auto';
+
+  if (withAnswerPage) {
+    wrapper.innerHTML = buildSheetHtml(false, false) +
+      `<div style="page-break-before: always; break-before: page; padding-top: 8px;">${buildSheetHtml(true, false)}</div>`;
+  } else {
+    wrapper.innerHTML = buildSheetHtml(showAns, false);
+  }
+  if (showZy && window.ZY) window.ZY.annotateElement(wrapper);
+  document.body.appendChild(wrapper);
+
+  const rawTitle = (document.getElementById('sheetTitleInput').value.trim() || '國小數學練習單').replace(/[\\/:*?"<>|]/g, '_');
+  const filename = `${rawTitle}${withAnswerPage ? '_含解答' : (showAns ? '_解答卷' : '')}.pdf`;
+
+  try {
+    await html2pdf().set({
+      margin: [10, 10, 10, 10],
+      filename,
+      image: { type: 'jpeg', quality: 0.96 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['css', 'legacy'], avoid: '.q-section' }
+    }).from(wrapper).save();
+    showStatus(`✅ PDF 學習單（${filename}）已下載完成！`, 'ok');
+  } catch (err) {
+    console.error(err);
+    showStatus('❌ PDF 產生發生錯誤，改以列印視窗開啟另存 PDF。', 'error');
+    printWorksheet(withAnswerPage);
+  } finally {
+    wrapper.remove();
+  }
+}
+
+async function downloadWord() {
+  showStatus('⏳ 正在產生 Word (.doc) 學習單（轉換時鐘圖形與注音格式）...', 'info');
+  const showAns = document.getElementById('showAnswers').checked;
+  const showZy = document.getElementById('showZhuyin')?.checked ?? true;
+  const useKai = document.getElementById('useKaiFont')?.checked ?? false;
+  const temp = document.createElement('div');
+  temp.innerHTML = buildSheetHtml(showAns, false);
+
+  // Add Word-compatible <ruby> Zhuyin if enabled
+  if (showZy && window.ZY) {
+    window.ZY.annotateElement(temp);
+    temp.querySelectorAll('.zy-w').forEach(el => {
+      const base = el.querySelector('.zy-b')?.textContent || '';
+      const ph = Array.from(el.querySelectorAll('.zy-ph > span')).map(s => s.textContent).join('');
+      const tone = el.querySelector('.zy-t')?.textContent || '';
+      const ruby = document.createElement('ruby');
+      ruby.innerHTML = `${base}<rt style="font-size:8pt; color:#475569;">${ph}${tone}</rt>`;
+      el.replaceWith(ruby);
+    });
+  }
+
+  const svgs = Array.from(temp.querySelectorAll('svg'));
+  for (const svg of svgs) {
+    const png = await svgToPngDataUrl(svg);
+    if (png) {
+      const img = document.createElement('img');
+      img.src = png.url;
+      img.width = png.w;
+      img.height = png.h;
+      img.style.verticalAlign = 'middle';
+      svg.replaceWith(img);
+    }
+  }
+
+  const styles = document.querySelector('style').innerHTML;
+  const fontCss = useKai ? 'font-family: "DFKai-SB", "標楷體", serif;' : 'font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;';
+  const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+    <head><meta charset="utf-8"><style>${styles} body{background:#fff; padding:10px; ${fontCss}} .q-tools,.no-print{display:none!important;}</style></head>
+    <body>${temp.innerHTML}</body></html>`;
+
+  const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const title = (document.getElementById('sheetTitleInput').value.trim() || '國小數學練習單').replace(/[\\/:*?"<>|]/g, '_');
+  a.download = `${title}${showAns ? '_解答卷' : ''}.doc`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showStatus('✅ Word 學習單已下載完成！可直接用 Microsoft Word 開啟編輯。', 'ok');
+}
+
+function downloadHTML() {
+  const showAns = document.getElementById('showAnswers').checked;
+  const styles = document.querySelector('style').innerHTML;
+  const html = `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><title>國小數學練習單</title><style>${styles} body{background:#fff; padding:16px; display:flex; justify-content:center;}</style></head>
+    <body><div class="paper" style="box-shadow:none;">${buildSheetHtml(showAns, false)}</div></body></html>`;
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `國小數學1上_練習單${showAns ? '_解答' : ''}.html`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// =========================================================
+// 6. UI HELPERS & MODAL
+// =========================================================
+
+function syncUnitStyles() {
+  [6,7,8,9].forEach(u => {
+    const chk = document.getElementById(`chk-u${u}`).checked;
+    document.getElementById(`card-u${u}`).className = `unit-item ${chk ? 'active-u'+u : ''}`;
+  });
+}
+
+function toggleAllUnits() {
+  const allChecked = [6,7,8,9].every(u => document.getElementById(`chk-u${u}`).checked);
+  [6,7,8,9].forEach(u => document.getElementById(`chk-u${u}`).checked = !allChecked);
+  syncUnitStyles();
+}
+
+function toggleAnswersBtn() {
+  const el = document.getElementById('showAnswers');
+  el.checked = !el.checked;
+  renderWorksheet();
+}
+
+function toggleFont() {
+  const paper = document.getElementById('worksheetPaper');
+  paper.classList.toggle('font-kai', document.getElementById('useKaiFont').checked);
+}
+
+function updateHeaderUI() {
+  renderWorksheet();
+}
+
+function onAiModeChange() {
+  const mode = document.getElementById('aiMode').value;
+  const cfg = document.getElementById('aiConfigBox');
+  const badge = document.getElementById('aiStatusBadge');
+  const baseField = document.getElementById('baseUrlField');
+  const modelInput = document.getElementById('apiModel');
+
+  if (mode === 'offline') {
+    cfg.style.display = 'none';
+    badge.className = 'ai-badge offline';
+    badge.textContent = '智慧離線引擎';
+  } else {
+    cfg.style.display = 'block';
+    badge.className = 'ai-badge online';
+    badge.textContent = mode === 'gemini' ? 'Gemini AI' : 'OpenAI API';
+    baseField.style.display = mode === 'openai' ? 'block' : 'none';
+    if (mode === 'gemini' && (!modelInput.value || modelInput.value.startsWith('gpt'))) {
+      modelInput.value = 'gemini-2.5-flash';
+    } else if (mode === 'openai' && modelInput.value.startsWith('gemini')) {
+      modelInput.value = 'gpt-4o-mini';
+    }
+  }
+  saveAiConfig();
+}
+
+function saveAiConfig() {
+  localStorage.setItem('math1a_ai_cfg', JSON.stringify({
+    mode: document.getElementById('aiMode').value,
+    key: document.getElementById('apiKey').value,
+    base: document.getElementById('apiBaseUrl').value,
+    model: document.getElementById('apiModel').value
+  }));
+}
+
+function loadAiConfig() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('math1a_ai_cfg') || '{}');
+    if (saved.mode) document.getElementById('aiMode').value = saved.mode;
+    if (saved.key) document.getElementById('apiKey').value = saved.key;
+    if (saved.base) document.getElementById('apiBaseUrl').value = saved.base;
+    if (saved.model) document.getElementById('apiModel').value = saved.model;
+    onAiModeChange();
+  } catch {}
+}
+
+function showStatus(msg, type = 'info') {
+  const el = document.getElementById('statusBar');
+  el.textContent = msg;
+  el.className = `status-bar show ${type === 'error' ? 'error' : (type === 'ok' ? 'ok' : '')}`;
+}
+
+function openPromptModal() {
+  document.getElementById('promptPreview').value = buildAiPrompt();
+  document.getElementById('copyHint').textContent = '';
+  document.getElementById('promptModal').classList.add('open');
+}
+
+function closePromptModal() {
+  document.getElementById('promptModal').classList.remove('open');
+}
+
+function copyPromptText() {
+  const txt = document.getElementById('promptPreview').value;
+  navigator.clipboard.writeText(txt).then(() => {
+    document.getElementById('copyHint').textContent = '✅ 已複製！去貼給 Gemini / ChatGPT 吧！';
+  });
+}
+
+function importAiJson() {
+  try {
+    const parsed = extractJsonObject(document.getElementById('jsonImportInput').value);
+    if (!parsed?.questions?.length) throw new Error('JSON 中找不到 questions 陣列');
+    currentQuestions = parsed.questions;
+    renderWorksheet();
+    closePromptModal();
+    showStatus(`🎉 成功匯入 ${currentQuestions.length} 大題 AI 題目！`, 'ok');
+  } catch (e) {
+    alert('匯入失敗，請確認貼上的是完整的 JSON：\n' + e.message);
+  }
+}
+
+// Init
+loadAiConfig();
+currentQuestions = generateOfflineQuestions();
+renderWorksheet();
+</script>
+</body>
+</html>

@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>⚡ 一上數學・10以內加減速算閃卡（單機版）</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #64748b;
+      --bg1: #fff1f2;
+      --bg2: #fefce8;
+      --bg3: #eff6ff;
+      --primary: #e11d48;
+      --primary-dark: #be123c;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --green: #16a34a;
+      --amber: #f59e0b;
+      --card-border: #facc15;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(155deg, var(--bg1) 0%, var(--bg2) 48%, var(--bg3) 100%);
+      touch-action: manipulation;
+      overflow-x: hidden;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid #e2e8f0;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #e11d48, #f97316);
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+      cursor: pointer;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .nav-btn:active { transform: scale(0.96); }
+    .nav-btn.on { background: #ecfdf5; border-color: #22c55e; color: #166534; }
+
+    /* Container */
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 18px 14px 44px;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel {
+      background: #fff;
+      border-radius: 28px;
+      border: 3px solid #e2e8f0;
+      padding: 24px 20px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+    }
+
+    .hero-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #fff1f2;
+      border: 1.5px solid #fecdd3;
+      color: #be123c;
+      font-size: 12.5px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .hero-head h1 {
+      margin: 0 0 6px;
+      font-size: clamp(22px, 5vw, 28px);
+      font-weight: 900;
+    }
+    .hero-head p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Setup Sections */
+    .sec-label {
+      font-size: 14px;
+      font-weight: 900;
+      color: #334155;
+      margin: 16px 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .mode-grid { grid-template-columns: 1fr; }
+    }
+
+    .mode-card {
+      border: 3px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.14s;
+      font-family: inherit;
+    }
+    .mode-card:hover { border-color: #94a3b8; }
+    .mode-card.active {
+      background: #fff1f2;
+      border-color: #e11d48;
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.14);
+    }
+    .mode-card .m-ico { font-size: 28px; display: block; margin-bottom: 4px; }
+    .mode-card .m-title { font-size: 15px; font-weight: 900; color: var(--ink); }
+    .mode-card .m-desc { font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 700; line-height: 1.35; }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .opt-pill {
+      flex: 1 1 auto;
+      min-width: 96px;
+      border: 2.5px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      transition: 0.12s;
+    }
+    .opt-pill.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+    }
+
+    .record-strip {
+      margin-top: 16px;
+      background: linear-gradient(135deg, #fefce8, #fff7ed);
+      border: 2px solid #fde047;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #854d0e;
+    }
+
+    .btn-start {
+      margin-top: 18px;
+      width: 100%;
+      border: none;
+      border-radius: 20px;
+      padding: 16px 20px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, #e11d48, #f97316);
+      box-shadow: 0 6px 0 #be123c, 0 12px 24px rgba(225, 29, 72, 0.25);
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s;
+    }
+    .btn-start:active { transform: translateY(3px); }
+
+    /* Game HUD */
+    .game-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .stat-box .s-lbl { font-size: 12px; font-weight: 800; color: var(--muted); }
+    .stat-box .s-val { font-size: 20px; font-weight: 900; color: var(--ink); margin-top: 2px; }
+    .stat-box.accent { background: #fff1f2; border-color: #fecdd3; }
+    .stat-box.accent .s-val { color: #e11d48; }
+
+    /* Balloon Progress Bar (for 60s sprint / streak fun) */
+    .balloon-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .balloon-icon {
+      font-size: 28px;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: inline-block;
+    }
+    .balloon-track {
+      flex: 1;
+      height: 14px;
+      background: #e0f2fe;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .balloon-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f43f5e, #f97316, #facc15);
+      border-radius: 999px;
+      transition: width 0.2s ease;
+    }
+    .balloon-txt {
+      font-size: 13px;
+      font-weight: 900;
+      color: #0369a1;
+      white-space: nowrap;
+    }
+
+    /* Timer Bar */
+    .timer-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .timer-track {
+      flex: 1;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #22c55e, #84cc16);
+      border-radius: 999px;
+      transition: width 0.08s linear;
+    }
+    .timer-fill.warn { background: linear-gradient(90deg, #f59e0b, #facc15); }
+    .timer-fill.danger { background: linear-gradient(90deg, #ef4444, #f97316); }
+    .timer-txt { font-size: 13.5px; font-weight: 900; color: #334155; min-width: 72px; text-align: right; }
+
+    /* Giant Flashcard */
+    .card-stage {
+      perspective: 1000px;
+      position: relative;
+      margin: 8px 0 18px;
+    }
+
+    .flashcard {
+      background: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+      border: 4px solid var(--card-border);
+      border-radius: 26px;
+      padding: 34px 18px 28px;
+      text-align: center;
+      box-shadow: 0 10px 0 #eab308, 0 16px 30px rgba(234, 179, 8, 0.22);
+      position: relative;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .flashcard.clickable { cursor: pointer; }
+    .flashcard.card-flip {
+      animation: cardFlipIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes cardFlipIn {
+      0% { transform: scale(0.92) rotateX(26deg); opacity: 0.45; }
+      100% { transform: scale(1) rotateX(0deg); opacity: 1; }
+    }
+    .flashcard.timeout-flash {
+      background: #fee2e2;
+      border-color: #ef4444;
+      box-shadow: 0 10px 0 #dc2626;
+    }
+    .flashcard.flipped-back {
+      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
+      border-color: #22c55e;
+      box-shadow: 0 10px 0 #16a34a, 0 16px 28px rgba(22, 163, 74, 0.18);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #a16207;
+      background: #fef08a;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .flashcard.flipped-back .card-tag {
+      background: #bbf7d0;
+      color: #166534;
+    }
+
+    .eq-text {
+      font-size: clamp(50px, 12vw, 72px);
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #0f172a;
+      line-height: 1.15;
+      margin: 12px 0 6px;
+    }
+    .ans-reveal {
+      font-size: clamp(56px, 13vw, 78px);
+      font-weight: 900;
+      color: #15803d;
+      line-height: 1.1;
+      margin: 8px 0 6px;
+    }
+    .card-hint {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Visual Dots Helper for Flip Mode */
+    .visual-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      min-height: 28px;
+    }
+    .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .dot.a { background: #f97316; }
+    .dot.b { background: #0ea5e9; }
+    .dot.cut { background: #cbd5e1; color: #64748b; text-decoration: line-through; opacity: 0.65; }
+    .dot-op { font-size: 18px; font-weight: 900; color: #475569; margin: 0 4px; }
+
+    /* Floating +1 */
+    .pop-plus {
+      position: absolute;
+      top: 10px;
+      right: 18px;
+      font-size: 28px;
+      font-weight: 900;
+      color: #16a34a;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .pop-plus.fly {
+      animation: flyUp 0.55s ease-out forwards;
+    }
+    @keyframes flyUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-42px) scale(1.25); }
+    }
+
+    /* 4-Choice Answer Grid */
+    .ans-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .ans-btn {
+      border: 3px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      border-radius: 22px;
+      padding: 20px 10px;
+      font-size: 36px;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 0 #cbd5e1;
+      transition: transform 0.08s, background 0.12s;
+    }
+    .ans-btn:hover { background: #f8fafc; }
+    .ans-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #cbd5e1; }
+    .ans-btn.wrong {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
+      box-shadow: 0 4px 0 #dc2626;
+      animation: shake 0.25s;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Parent Flip Controls */
+    .flip-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .btn-flip-main {
+      grid-column: 1 / -1;
+      border: none;
+      border-radius: 20px;
+      padding: 18px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      box-shadow: 0 6px 0 #0369a1;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-flip-main:active { transform: translateY(3px); }
+    .btn-know {
+      border: none;
+      border-radius: 20px;
+      padding: 16px 12px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      box-shadow: 0 6px 0 #15803d;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-retry {
+      border: none;
+      border-radius: 20px;
+      padding: 16px 12px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      box-shadow: 0 6px 0 #c2410c;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-know:active, .btn-retry:active { transform: translateY(3px); }
+
+    .game-footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-soft {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #475569;
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Result Screen */
+    .res-box {
+      text-align: center;
+      padding: 12px 6px;
+    }
+    .res-emoji { font-size: 64px; margin-bottom: 6px; }
+    .res-title { font-size: 26px; font-weight: 900; margin: 0 0 6px; }
+    .res-sub { font-size: 15px; font-weight: 700; color: var(--muted); margin: 0 0 18px; }
+    .res-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .res-metric {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 12px 8px;
+    }
+    .res-metric .v { font-size: 24px; font-weight: 900; color: #0f172a; }
+    .res-metric .l { font-size: 12px; font-weight: 800; color: var(--muted); margin-top: 3px; }
+    .new-record-badge {
+      display: inline-block;
+      background: #fef08a;
+      color: #854d0e;
+      border: 2px solid #facc15;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+    .res-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .res-btns button, .res-btns a {
+      flex: 1 1 150px;
+      text-decoration: none;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-pill" onclick="backToSetup()">⚡ 數學速算閃卡</div>
+    </div>
+    <div class="topbar-right">
+      <button class="nav-btn on" id="btnSfx" type="button" onclick="toggleSfx()">🔊 音效：開</button>
+      <button class="nav-btn" id="btnVoice" type="button" onclick="toggleVoice()">🗣️ 唸題：關</button>
+      <a class="nav-btn" href="./adventure.html">🎮 闖關大冒險</a>
+      <a class="nav-btn" href="../">🏠 回首頁</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- ==================== 1. 設定畫面 ==================== -->
+    <section id="setupScreen" class="screen active">
+      <div class="panel">
+        <div class="hero-head">
+          <div class="hero-badge">🎈 原紅白對抗賽・單機閃卡版（零資料庫）</div>
+          <h1>10 以內加減法速算閃卡</h1>
+          <p>在家打開就能練！支援 60 秒限時衝刺、自由練習與親子翻牌自測</p>
+        </div>
+
+        <div class="sec-label">🎯 1. 選擇閃卡玩法</div>
+        <div class="mode-grid" id="modeGrid">
+          <button type="button" class="mode-card active" data-mode="sprint" onclick="selectMode('sprint')">
+            <span class="m-ico">🎈</span>
+            <span class="m-title">60 秒氣球衝刺</span>
+            <span class="m-desc">答對 10 題就爆氣球！挑戰 60 秒最高題數</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="quiz" onclick="selectMode('quiz')">
+            <span class="m-ico">⚡</span>
+            <span class="m-title">選擇題閃卡</span>
+            <span class="m-desc">四選一快速點答，可自訂題數與單題秒數</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="flip" onclick="selectMode('flip')">
+            <span class="m-ico">🃏</span>
+            <span class="m-title">親子翻牌閃卡</span>
+            <span class="m-desc">口算後點擊翻開答案＋圖示，不會的自動重練</span>
+          </button>
+        </div>
+
+        <div class="sec-label">🧮 2. 選擇計算範圍</div>
+        <div class="pill-row" id="topicRow">
+          <button type="button" class="opt-pill active" data-topic="mix" onclick="selectTopic('mix')">➕➖ 混合加減</button>
+          <button type="button" class="opt-pill" data-topic="add" onclick="selectTopic('add')">➕ 10以內加法</button>
+          <button type="button" class="opt-pill" data-topic="sub" onclick="selectTopic('sub')">➖ 10以內減法</button>
+        </div>
+
+        <!-- 選擇題閃卡／親子翻牌 才顯示題數 -->
+        <div id="countWrap" style="display:none;">
+          <div class="sec-label">📦 3. 練習題數</div>
+          <div class="pill-row" id="countRow">
+            <button type="button" class="opt-pill active" data-count="10" onclick="selectCount(10)">10 題</button>
+            <button type="button" class="opt-pill" data-count="20" onclick="selectCount(20)">20 題</button>
+            <button type="button" class="opt-pill" data-count="30" onclick="selectCount(30)">30 題</button>
+          </div>
+        </div>
+
+        <!-- 選擇題閃卡 才顯示單題計時 -->
+        <div id="paceWrap" style="display:none;">
+          <div class="sec-label">⏱️ 4. 每張閃卡時間限制</div>
+          <div class="pill-row" id="paceRow">
+            <button type="button" class="opt-pill active" data-pace="0" onclick="selectPace(0)">不限時</button>
+            <button type="button" class="opt-pill" data-pace="10" onclick="selectPace(10)">10 秒</button>
+            <button type="button" class="opt-pill" data-pace="6" onclick="selectPace(6)">6 秒</button>
+            <button type="button" class="opt-pill" data-pace="4" onclick="selectPace(4)">4 秒高手</button>
+          </div>
+        </div>
+
+        <div class="record-strip" id="recordStrip">
+          <span>🏆 60 秒最高紀錄：<strong id="bestSprintVal">0</strong> 題</span>
+          <span>🔥 最高連擊：<strong id="bestComboVal">0</strong> 連對</span>
+        </div>
+
+        <button type="button" class="btn-start" onclick="startGame()">🚀 開始閃卡練習！</button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 遊戲畫面 ==================== -->
+    <section id="playScreen" class="screen">
+      <div class="panel">
+        <div class="game-stats">
+          <div class="stat-box accent">
+            <div class="s-lbl" id="stat1Label">已答對</div>
+            <div class="s-val" id="stat1Val">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-lbl" id="stat2Label">連擊</div>
+            <div class="s-val" id="stat2Val">🔥 0</div>
+          </div>
+          <div class="stat-box">
+            <div class="s-lbl" id="stat3Label">剩餘時間</div>
+            <div class="s-val" id="stat3Val">60 秒</div>
+          </div>
+        </div>
+
+        <!-- 氣球爆破集氣條 -->
+        <div class="balloon-bar" id="balloonBar">
+          <span class="balloon-icon" id="balloonIcon">🎈</span>
+          <div class="balloon-track">
+            <div class="balloon-fill" id="balloonFill"></div>
+          </div>
+          <span class="balloon-txt" id="balloonTxt">0 / 10 爆氣球</span>
+        </div>
+
+        <!-- 計時條 -->
+        <div class="timer-row" id="timerRow" style="display:none;">
+          <div class="timer-track">
+            <div class="timer-fill" id="timerFill"></div>
+          </div>
+          <div class="timer-txt" id="timerTxt">⏱️ 60.0 秒</div>
+        </div>
+
+        <!-- 閃卡主體 -->
+        <div class="card-stage">
+          <div class="flashcard" id="flashcardBox" onclick="onCardClick()">
+            <span class="card-tag" id="cardTag">10以內加減</span>
+            <span class="pop-plus" id="popPlus">+1</span>
+            <div class="eq-text" id="eqText">3 ＋ 4</div>
+            <div class="ans-reveal" id="ansReveal" style="display:none;">= 7</div>
+            <div class="visual-dots" id="visualDots" style="display:none;"></div>
+            <div class="card-hint" id="cardHint">請點選正確答案！</div>
+          </div>
+        </div>
+
+        <!-- 4 選 1 按鈕區 -->
+        <div class="ans-grid" id="ansGrid"></div>
+
+        <!-- 親子翻牌控制區 -->
+        <div class="flip-actions" id="flipActions" style="display:none;">
+          <button type="button" class="btn-flip-main" id="btnFlipReveal" onclick="revealFlipAnswer()">🔄 點擊翻開答案</button>
+          <button type="button" class="btn-retry" id="btnFlipRetry" style="display:none;" onclick="markFlip(false)">🔁 還不熟・再練一次</button>
+          <button type="button" class="btn-know" id="btnFlipKnow" style="display:none;" onclick="markFlip(true)">✅ 答對了・下一張</button>
+        </div>
+
+        <div class="game-footer">
+          <button type="button" class="btn-soft" onclick="backToSetup()">⬅️ 換模式／設定</button>
+          <button type="button" class="btn-soft" onclick="speakCurrentEq()">🔊 再唸一次</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 結算畫面 ==================== -->
+    <section id="resultScreen" class="screen">
+      <div class="panel">
+        <div class="res-box">
+          <div class="res-emoji" id="resEmoji">🏆</div>
+          <div class="new-record-badge" id="newRecordBadge" style="display:none;">🎉 破個人新紀錄啦！</div>
+          <h2 class="res-title" id="resTitle">太棒了！練習完成！</h2>
+          <p class="res-sub" id="resSub">表現超棒，繼續保持喔！</p>
+
+          <div class="res-grid">
+            <div class="res-metric">
+              <div class="v" id="resCorrect">0</div>
+              <div class="l">答對題數</div>
+            </div>
+            <div class="res-metric">
+              <div class="v" id="resMaxCombo">0</div>
+              <div class="l">最高連擊</div>
+            </div>
+            <div class="res-metric">
+              <div class="v" id="resAcc">100%</div>
+              <div class="l" id="resThirdLabel">正確率</div>
+            </div>
+          </div>
+
+          <div class="res-btns">
+            <button type="button" class="btn-start" style="margin-top:0; font-size:18px; padding:14px;" onclick="startGame()">🔁 再挑戰一次</button>
+            <button type="button" class="btn-soft" style="padding:14px; font-size:16px;" onclick="backToSetup()">⚙️ 回設定頁</button>
+            <a href="../" class="btn-soft" style="padding:14px; font-size:16px; display:inline-flex; align-items:center; justify-content:center;">🏠 回複習首頁</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'math1a_flashcard_records_v1';
+    let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"bestSprint":0,"bestCombo":0,"totalDone":0}');
+
+    let cfg = {
+      mode: 'sprint',   // 'sprint' | 'quiz' | 'flip'
+      topic: 'mix',     // 'mix' | 'add' | 'sub'
+      count: 10,
+      pace: 0,
+      sfx: true,
+      voice: false
+    };
+
+    let run = {
+      active: false,
+      correct: 0,
+      wrong: 0,
+      combo: 0,
+      maxCombo: 0,
+      balloonsPopped: 0,
+      index: 0,
+      deck: [],
+      cur: null,
+      lastEq: '',
+      locked: false,
+      flipped: false,
+      sprintEnd: 0,
+      sprintTimer: null,
+      cardTimer: null,
+      cardEnd: 0
+    };
+
+    // ==================== Audio ====================
+    let audioCtx = null;
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    }
+
+    function playTone(freq, dur, type = 'triangle', delay = 0, vol = 0.16) {
+      if (!cfg.sfx) return;
+      ensureAudio();
+      if (!audioCtx) return;
+      const t = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + dur);
+    }
+
+    function playCorrect() {
+      playTone(660, 0.1, 'triangle', 0, 0.17);
+      playTone(990, 0.16, 'triangle', 0.08, 0.18);
+    }
+    function playBalloonPop() {
+      playTone(523, 0.09, 'triangle', 0, 0.2);
+      playTone(659, 0.09, 'triangle', 0.07, 0.2);
+      playTone(784, 0.1, 'triangle', 0.14, 0.2);
+      playTone(1046, 0.24, 'triangle', 0.22, 0.22);
+    }
+    function playWrong() {
+      playTone(210, 0.18, 'sawtooth', 0, 0.1);
+    }
+    function playFlip() {
+      playTone(440, 0.07, 'sine', 0, 0.1);
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-TW';
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakCurrentEq() {
+      if (!run.cur) return;
+      const opWord = run.cur.op === '+' ? '加' : '減';
+      speakText(`${run.cur.a} ${opWord} ${run.cur.b} 等於多少？`);
+    }
+
+    // ==================== Confetti ====================
+    const fxCanvas = document.getElementById('fxCanvas');
+    const fxCtx = fxCanvas.getContext('2d');
+    let confetti = [];
+    let fxAnim = null;
+
+    function resizeFx() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeFx);
+    resizeFx();
+
+    function launchConfetti(n = 45) {
+      const colors = ['#f43f5e', '#f97316', '#facc15', '#22c55e', '#0ea5e9', '#a855f7'];
+      for (let i = 0; i < n; i++) {
+        confetti.push({
+          x: Math.random() * fxCanvas.width,
+          y: -12 - Math.random() * 60,
+          vx: (Math.random() - 0.5) * 5,
+          vy: 2.8 + Math.random() * 4.2,
+          size: 7 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 110 + Math.random() * 40
+        });
+      }
+      if (!fxAnim) stepFx();
+    }
+
+    function stepFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      confetti = confetti.filter(p => p.life > 0 && p.y < fxCanvas.height + 20);
+      for (const p of confetti) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        p.life--;
+        fxCtx.save();
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rot);
+        fxCtx.fillStyle = p.color;
+        fxCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+        fxCtx.restore();
+      }
+      if (confetti.length > 0) {
+        fxAnim = requestAnimationFrame(stepFx);
+      } else {
+        fxAnim = null;
+      }
+    }
+
+    // ==================== Setup UI ====================
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function updateRecordUI() {
+      document.getElementById('bestSprintVal').textContent = records.bestSprint || 0;
+      document.getElementById('bestComboVal').textContent = records.bestCombo || 0;
+    }
+
+    function selectMode(mode) {
+      cfg.mode = mode;
+      document.querySelectorAll('#modeGrid .mode-card').forEach(el => {
+        el.classList.toggle('active', el.dataset.mode === mode);
+      });
+      document.getElementById('countWrap').style.display = (mode === 'quiz' || mode === 'flip') ? 'block' : 'none';
+      document.getElementById('paceWrap').style.display = (mode === 'quiz') ? 'block' : 'none';
+    }
+
+    function selectTopic(topic) {
+      cfg.topic = topic;
+      document.querySelectorAll('#topicRow .opt-pill').forEach(el => {
+        el.classList.toggle('active', el.dataset.topic === topic);
+      });
+    }
+
+    function selectCount(count) {
+      cfg.count = count;
+      document.querySelectorAll('#countRow .opt-pill').forEach(el => {
+        el.classList.toggle('active', Number(el.dataset.count) === count);
+      });
+    }
+
+    function selectPace(pace) {
+      cfg.pace = pace;
+      document.querySelectorAll('#paceRow .opt-pill').forEach(el => {
+        el.classList.toggle('active', Number(el.dataset.pace) === pace);
+      });
+    }
+
+    function toggleSfx() {
+      cfg.sfx = !cfg.sfx;
+      const btn = document.getElementById('btnSfx');
+      btn.textContent = cfg.sfx ? '🔊 音效：開' : '🔇 音效：關';
+      btn.classList.toggle('on', cfg.sfx);
+    }
+
+    function toggleVoice() {
+      cfg.voice = !cfg.voice;
+      const btn = document.getElementById('btnVoice');
+      btn.textContent = cfg.voice ? '🗣️ 唸題：開' : '🗣️ 唸題：關';
+      btn.classList.toggle('on', cfg.voice);
+    }
+
+    // ==================== Question Generator ====================
+    const randInt = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+
+    function makeQuestion(avoidEq = '') {
+      let q = null;
+      for (let i = 0; i < 12; i++) {
+        let isAdd = cfg.topic === 'add' ? true : (cfg.topic === 'sub' ? false : Math.random() > 0.5);
+        if (isAdd) {
+          const a = randInt(0, 9);
+          const b = randInt(0, 10 - a);
+          q = { a, b, op: '+', ans: a + b, eq: `${a} ＋ ${b}` };
+        } else {
+          const a = randInt(1, 10);
+          const b = randInt(0, a);
+          q = { a, b, op: '-', ans: a - b, eq: `${a} － ${b}` };
+        }
+        if (q.eq !== avoidEq) break;
+      }
+      return q;
+    }
+
+    function buildVisualDots(q) {
+      if (q.op === '+') {
+        let html = '';
+        for (let i = 0; i < q.a; i++) html += `<span class="dot a">${i + 1}</span>`;
+        if (q.a === 0) html += `<span class="dot-op">0</span>`;
+        html += `<span class="dot-op">＋</span>`;
+        for (let i = 0; i < q.b; i++) html += `<span class="dot b">${q.a + i + 1}</span>`;
+        if (q.b === 0) html += `<span class="dot-op">0</span>`;
+        return html;
+      } else {
+        let html = '';
+        const keep = q.a - q.b;
+        for (let i = 0; i < q.a; i++) {
+          if (i < keep) {
+            html += `<span class="dot a">${i + 1}</span>`;
+          } else {
+            html += `<span class="dot cut">✕</span>`;
+          }
+        }
+        return html;
+      }
+    }
+
+    // ==================== Timers ====================
+    function stopAllTimers() {
+      if (run.sprintTimer) { clearInterval(run.sprintTimer); run.sprintTimer = null; }
+      if (run.cardTimer) { clearInterval(run.cardTimer); run.cardTimer = null; }
+    }
+
+    function startSprintTimer() {
+      const totalMs = 60000;
+      run.sprintEnd = Date.now() + totalMs;
+      const row = document.getElementById('timerRow');
+      const fill = document.getElementById('timerFill');
+      const txt = document.getElementById('timerTxt');
+      row.style.display = 'flex';
+
+      run.sprintTimer = setInterval(() => {
+        const leftMs = Math.max(0, run.sprintEnd - Date.now());
+        const pct = (leftMs / totalMs) * 100;
+        const sec = Math.ceil(leftMs / 1000);
+        fill.style.width = `${pct.toFixed(1)}%`;
+        fill.className = `timer-fill ${pct <= 20 ? 'danger' : (pct <= 45 ? 'warn' : '')}`;
+        txt.textContent = `⏱️ ${(leftMs / 1000).toFixed(1)} 秒`;
+        document.getElementById('stat3Val').textContent = `${sec} 秒`;
+
+        if (leftMs <= 0) {
+          stopAllTimers();
+          finishGame();
+        }
+      }, 80);
+    }
+
+    function startCardTimer() {
+      if (run.cardTimer) { clearInterval(run.cardTimer); run.cardTimer = null; }
+      const row = document.getElementById('timerRow');
+      if (cfg.mode !== 'quiz' || !cfg.pace) {
+        row.style.display = 'none';
+        return;
+      }
+      row.style.display = 'flex';
+      const totalMs = cfg.pace * 1000;
+      run.cardEnd = Date.now() + totalMs;
+      const fill = document.getElementById('timerFill');
+      const txt = document.getElementById('timerTxt');
+      fill.style.width = '100%';
+      fill.className = 'timer-fill';
+      txt.textContent = `⏱️ ${cfg.pace.toFixed(1)} 秒`;
+
+      run.cardTimer = setInterval(() => {
+        const leftMs = Math.max(0, run.cardEnd - Date.now());
+        const pct = (leftMs / totalMs) * 100;
+        fill.style.width = `${pct.toFixed(1)}%`;
+        fill.className = `timer-fill ${pct <= 25 ? 'danger' : (pct <= 55 ? 'warn' : '')}`;
+        txt.textContent = `⏱️ ${(leftMs / 1000).toFixed(1)} 秒`;
+
+        if (leftMs <= 0) {
+          clearInterval(run.cardTimer);
+          run.cardTimer = null;
+          onCardTimeout();
+        }
+      }, 80);
+    }
+
+    function onCardTimeout() {
+      if (!run.active || run.locked) return;
+      run.locked = true;
+      run.wrong++;
+      run.combo = 0;
+      playWrong();
+      const box = document.getElementById('flashcardBox');
+      box.classList.add('timeout-flash');
+      document.getElementById('eqText').textContent = `⏰ 答案是 ${run.cur.ans}`;
+      setTimeout(() => {
+        box.classList.remove('timeout-flash');
+        run.locked = false;
+        run.index++;
+        if (run.index >= cfg.count) finishGame();
+        else nextCard();
+      }, 750);
+    }
+
+    // ==================== Game Flow ====================
+    function startGame() {
+      ensureAudio();
+      stopAllTimers();
+      run = {
+        active: true,
+        correct: 0,
+        wrong: 0,
+        combo: 0,
+        maxCombo: 0,
+        balloonsPopped: 0,
+        index: 0,
+        deck: [],
+        cur: null,
+        lastEq: '',
+        locked: false,
+        flipped: false,
+        sprintEnd: 0,
+        sprintTimer: null,
+        cardTimer: null,
+        cardEnd: 0
+      };
+
+      if (cfg.mode === 'flip') {
+        let prev = '';
+        for (let i = 0; i < cfg.count; i++) {
+          const q = makeQuestion(prev);
+          prev = q.eq;
+          run.deck.push(q);
+        }
+      }
+
+      document.getElementById('balloonBar').style.display = cfg.mode === 'sprint' ? 'flex' : 'none';
+      document.getElementById('ansGrid').style.display = cfg.mode === 'flip' ? 'none' : 'grid';
+      document.getElementById('flipActions').style.display = cfg.mode === 'flip' ? 'grid' : 'none';
+      document.getElementById('flashcardBox').classList.toggle('clickable', cfg.mode === 'flip');
+
+      if (cfg.mode === 'sprint') {
+        document.getElementById('stat1Label').textContent = '已答對';
+        document.getElementById('stat2Label').textContent = '爆氣球';
+        document.getElementById('stat3Label').textContent = '剩餘時間';
+        document.getElementById('stat3Val').textContent = '60 秒';
+      } else if (cfg.mode === 'quiz') {
+        document.getElementById('stat1Label').textContent = '已答對';
+        document.getElementById('stat2Label').textContent = '連擊';
+        document.getElementById('stat3Label').textContent = '題目進度';
+      } else {
+        document.getElementById('stat1Label').textContent = '已熟練';
+        document.getElementById('stat2Label').textContent = '連對';
+        document.getElementById('stat3Label').textContent = '剩餘字卡';
+      }
+
+      showScreen('playScreen');
+      updatePlayHUD();
+      if (cfg.mode === 'sprint') startSprintTimer();
+      nextCard();
+    }
+
+    function updatePlayHUD() {
+      document.getElementById('stat1Val').textContent = run.correct;
+      if (cfg.mode === 'sprint') {
+        document.getElementById('stat2Val').textContent = `🎈 ${run.balloonsPopped}`;
+        const progress = run.correct % 10;
+        const pct = progress * 10;
+        document.getElementById('balloonFill').style.width = `${pct}%`;
+        document.getElementById('balloonTxt').textContent = `${progress} / 10 爆氣球`;
+        const scale = 1 + progress * 0.06;
+        document.getElementById('balloonIcon').style.transform = `scale(${scale.toFixed(2)})`;
+      } else if (cfg.mode === 'quiz') {
+        document.getElementById('stat2Val').textContent = `🔥 ${run.combo}`;
+        document.getElementById('stat3Val').textContent = `${Math.min(run.index + 1, cfg.count)} / ${cfg.count}`;
+      } else {
+        document.getElementById('stat2Val').textContent = `🔥 ${run.combo}`;
+        document.getElementById('stat3Val').textContent = `${run.deck.length} 張`;
+      }
+    }
+
+    function nextCard() {
+      if (!run.active) return;
+      run.locked = false;
+      run.flipped = false;
+
+      if (cfg.mode === 'flip') {
+        if (run.deck.length === 0) {
+          finishGame();
+          return;
+        }
+        run.cur = run.deck[0];
+      } else {
+        run.cur = makeQuestion(run.lastEq);
+        run.lastEq = run.cur.eq;
+      }
+
+      const box = document.getElementById('flashcardBox');
+      box.classList.remove('card-flip', 'flipped-back', 'timeout-flash');
+      void box.offsetWidth;
+      box.classList.add('card-flip');
+
+      document.getElementById('cardTag').textContent = run.cur.op === '+' ? '➕ 10以內加法' : '➖ 10以內減法';
+      document.getElementById('eqText').textContent = cfg.mode === 'flip' ? `${run.cur.eq} ＝ ？` : run.cur.eq;
+      document.getElementById('ansReveal').style.display = 'none';
+      document.getElementById('visualDots').style.display = 'none';
+      document.getElementById('cardHint').textContent = cfg.mode === 'flip'
+        ? '請小朋友先說出答案，再點擊卡片翻面！'
+        : '請點選正確答案！';
+
+      if (cfg.mode === 'flip') {
+        document.getElementById('btnFlipReveal').style.display = 'block';
+        document.getElementById('btnFlipRetry').style.display = 'none';
+        document.getElementById('btnFlipKnow').style.display = 'none';
+      } else {
+        const opts = new Set([run.cur.ans]);
+        while (opts.size < 4) opts.add(randInt(0, 10));
+        const arr = [...opts].sort(() => Math.random() - 0.5);
+        document.getElementById('ansGrid').innerHTML = arr.map(v =>
+          `<button type="button" class="ans-btn" onclick="onTapAns(this, ${v})">${v}</button>`
+        ).join('');
+        startCardTimer();
+      }
+
+      updatePlayHUD();
+      if (cfg.voice) speakCurrentEq();
+    }
+
+    function flyPlus(text = '+1') {
+      const pop = document.getElementById('popPlus');
+      pop.textContent = text;
+      pop.classList.remove('fly');
+      void pop.offsetWidth;
+      pop.classList.add('fly');
+    }
+
+    function onTapAns(btn, val) {
+      if (!run.active || run.locked) return;
+      if (val === run.cur.ans) {
+        if (run.cardTimer) { clearInterval(run.cardTimer); run.cardTimer = null; }
+        run.correct++;
+        run.combo++;
+        if (run.combo > run.maxCombo) run.maxCombo = run.combo;
+
+        if (cfg.mode === 'sprint' && run.correct % 10 === 0) {
+          run.balloonsPopped++;
+          playBalloonPop();
+          launchConfetti(40);
+          flyPlus('🎈 POP!');
+        } else {
+          playCorrect();
+          flyPlus(run.combo >= 5 ? `🔥 +1` : '+1');
+        }
+
+        if (cfg.mode === 'quiz') {
+          run.index++;
+          if (run.index >= cfg.count) {
+            updatePlayHUD();
+            finishGame();
+            return;
+          }
+        }
+        nextCard();
+      } else {
+        run.wrong++;
+        run.combo = 0;
+        playWrong();
+        btn.classList.add('wrong');
+        setTimeout(() => btn.classList.remove('wrong'), 260);
+        updatePlayHUD();
+      }
+    }
+
+    function onCardClick() {
+      if (cfg.mode !== 'flip' || !run.active || run.flipped) return;
+      revealFlipAnswer();
+    }
+
+    function revealFlipAnswer() {
+      if (!run.active || run.flipped) return;
+      run.flipped = true;
+      playFlip();
+      const box = document.getElementById('flashcardBox');
+      box.classList.add('flipped-back');
+      document.getElementById('eqText').textContent = run.cur.eq;
+      const ansEl = document.getElementById('ansReveal');
+      ansEl.textContent = `＝ ${run.cur.ans}`;
+      ansEl.style.display = 'block';
+      const dotsEl = document.getElementById('visualDots');
+      dotsEl.innerHTML = buildVisualDots(run.cur);
+      dotsEl.style.display = 'flex';
+      document.getElementById('cardHint').textContent = '小朋友答對了嗎？點下方按鈕記錄！';
+      document.getElementById('btnFlipReveal').style.display = 'none';
+      document.getElementById('btnFlipRetry').style.display = 'block';
+      document.getElementById('btnFlipKnow').style.display = 'block';
+    }
+
+    function markFlip(isCorrect) {
+      if (!run.active) return;
+      const card = run.deck.shift();
+      if (isCorrect) {
+        run.correct++;
+        run.combo++;
+        if (run.combo > run.maxCombo) run.maxCombo = run.combo;
+        playCorrect();
+        flyPlus('✅');
+      } else {
+        run.wrong++;
+        run.combo = 0;
+        playWrong();
+        // Put missed card back into the deck (2-3 cards later) for spaced repetition
+        const pos = Math.min(2, run.deck.length);
+        run.deck.splice(pos, 0, card);
+      }
+      nextCard();
+    }
+
+    function finishGame() {
+      run.active = false;
+      stopAllTimers();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+
+      let isNewRecord = false;
+      if (cfg.mode === 'sprint' && run.correct > (records.bestSprint || 0)) {
+        records.bestSprint = run.correct;
+        isNewRecord = true;
+      }
+      if (run.maxCombo > (records.bestCombo || 0)) {
+        records.bestCombo = run.maxCombo;
+        if (cfg.mode !== 'sprint') isNewRecord = true;
+      }
+      records.totalDone = (records.totalDone || 0) + run.correct;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      updateRecordUI();
+
+      playBalloonPop();
+      launchConfetti(70);
+
+      document.getElementById('newRecordBadge').style.display = isNewRecord ? 'inline-block' : 'none';
+      document.getElementById('resCorrect').textContent = run.correct;
+      document.getElementById('resMaxCombo').textContent = run.maxCombo;
+
+      if (cfg.mode === 'sprint') {
+        document.getElementById('resThirdLabel').textContent = '爆破氣球';
+        document.getElementById('resAcc').textContent = `${run.balloonsPopped} 顆`;
+        document.getElementById('resEmoji').textContent = run.correct >= 25 ? '🏆' : (run.correct >= 15 ? '🎉' : '🎈');
+        document.getElementById('resTitle').textContent = `60 秒答對 ${run.correct} 題！`;
+        document.getElementById('resSub').textContent = run.balloonsPopped > 0
+          ? `一共爆破了 ${run.balloonsPopped} 顆氣球，算術反應超快！`
+          : '再加把勁，答對 10 題就能爆破第一顆氣球喔！';
+      } else {
+        const total = run.correct + run.wrong;
+        const acc = total > 0 ? Math.round((run.correct / total) * 100) : 100;
+        document.getElementById('resThirdLabel').textContent = '正確率';
+        document.getElementById('resAcc').textContent = `${acc}%`;
+        document.getElementById('resEmoji').textContent = acc >= 90 ? '🏆' : (acc >= 70 ? '🎉' : '💪');
+        document.getElementById('resTitle').textContent = cfg.mode === 'flip' ? '所有閃卡都練完囉！' : '閃卡闖關完成！';
+        document.getElementById('resSub').textContent = acc >= 90 ? '計算又快又準，太厲害了！' : '多練習幾次，10以內加減會越來越熟練喔！';
+      }
+
+      showScreen('resultScreen');
+    }
+
+    function backToSetup() {
+      run.active = false;
+      stopAllTimers();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      updateRecordUI();
+      showScreen('setupScreen');
+    }
+
+    // Init
+    updateRecordUI();
+  </script>
+</body>
+</html>
