@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📄 國小國語1上 期末複習學習單（支援下載 Word／PDF）</title>
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    body { background: #f1f5f9; background-image: none; }
+    .ws-toolbar {
+      max-width: 920px;
+      margin: 16px auto;
+      background: #fff;
+      padding: 14px 18px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ws-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ws-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .ws-tip {
+      max-width: 920px;
+      margin: 0 auto 12px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .sheet {
+      max-width: 920px;
+      margin: 0 auto 40px;
+      background: #fff;
+      padding: 36px 42px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    .sheet-head {
+      text-align: center;
+      border-bottom: 3px solid #1e293b;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+    .sheet-head h1 { font-size: 1.7rem; margin-bottom: 10px; }
+    .sheet-info {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+    .ws-q {
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed #cbd5e1;
+      break-inside: avoid;
+    }
+    .ws-q-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 2.1;
+      margin-bottom: 8px;
+    }
+    .ws-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 18px;
+      padding-left: 24px;
+      font-size: 1.12rem;
+      line-height: 2;
+    }
+    .ws-ans-line {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .btn-word {
+      background: linear-gradient(180deg, #2563eb, #1d4ed8);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-pdf {
+      background: linear-gradient(180deg, #ef4444, #dc2626);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    @media print {
+      body { background: #fff; }
+      .ws-toolbar, .ws-tip { display: none !important; }
+      .sheet { box-shadow: none; margin: 0; padding: 0; max-width: 100%; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ws-toolbar">
+    <div class="ws-controls">
+      <a href="../" class="btn-quit" style="text-decoration:none;">🏠 回複習首頁</a>
+      <select id="ws-scope" class="ws-select">
+        <option value="full">全部範圍（第1～6課）</option>
+        <option value="1">第一課《拍拍手》</option>
+        <option value="2">第二課《這是誰的》</option>
+        <option value="3">第三課《秋千》</option>
+        <option value="4">第四課《大個子，小個子》</option>
+        <option value="5">第五課《比一比》</option>
+        <option value="6">第六課《小路》</option>
+      </select>
+      <select id="ws-count" class="ws-select">
+        <option value="10">10 題</option>
+        <option value="15" selected>15 題</option>
+        <option value="20">20 題</option>
+      </select>
+    </div>
+    <div class="ws-controls">
+      <button type="button" class="btn-secondary btn-sm" id="btn-regen">🎲 重新出題</button>
+      <button type="button" class="btn-accent btn-sm" id="btn-ans">👁️ 顯示解答</button>
+      <button type="button" class="btn-word" id="btn-dl-word">📝 下載 Word</button>
+      <button type="button" class="btn-pdf" id="btn-dl-pdf">📄 下載 PDF</button>
+    </div>
+  </div>
+
+  <div class="ws-tip">
+    💡 提示：「下載 Word」會直接存成 <code>.doc</code> 檔可用 Word 編輯修改；「下載 PDF」點開後在目的地選擇「另存為 PDF」即可取得高畫質直式注音 A4 PDF！
+  </div>
+
+  <div class="sheet" id="sheet-root">
+    <div class="sheet-head">
+      <h1 id="sheet-title"></h1>
+      <div class="sheet-info">
+        <span>班級：＿＿＿＿＿</span>
+        <span>座號：＿＿＿</span>
+        <span>姓名：＿＿＿＿＿＿</span>
+        <span>得分：＿＿＿＿</span>
+      </div>
+    </div>
+    <div id="ws-body"></div>
+  </div>
+
+  <script src="./zhuyin.js"></script>
+  <script src="./data.js"></script>
+  <script>
+    const { renderZhuyin, renderBopoOnly, stripMarkup, CHAR_ZHUYIN, PHRASE_OVERRIDES } = window.ZhuyinEngine;
+    const { QUESTIONS, LESSONS } = window.CurriculumData;
+    const SORTED_PHRASES = Object.keys(PHRASE_OVERRIDES).sort((a, b) => b.length - a.length);
+
+    let showAns = false;
+    let currentItems = [];
+    let currentTitleText = '';
+
+    function shuffle(a) {
+      const arr = a.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // 轉成 Word 原生支援的 <ruby> 國字＋注音（開啟 Word 排版乾淨不跑版）
+    function toWordRuby(text) {
+      const str = String(text || '');
+      let out = '';
+      let i = 0;
+      while (i < str.length) {
+        if (str[i] === '{' && str[i + 1] === '{') {
+          const end = str.indexOf('}}', i + 2);
+          if (end !== -1) {
+            out += `<span style="border:1pt solid #d97706; background:#fef3c7; padding:0 2pt; font-weight:bold;">${escapeHtml(str.slice(i + 2, end))}</span>`;
+            i = end + 2;
+            continue;
+          }
+        }
+        if (i + 1 < str.length && str[i + 1] === '[') {
+          const close = str.indexOf(']', i + 2);
+          if (close !== -1) {
+            out += `<ruby>${escapeHtml(str[i])}<rt style="font-size:8pt;">${escapeHtml(str.slice(i + 2, close))}</rt></ruby>`;
+            i = close + 1;
+            continue;
+          }
+        }
+        let matched = false;
+        for (let p = 0; p < SORTED_PHRASES.length; p++) {
+          const phrase = SORTED_PHRASES[p];
+          if (str.startsWith(phrase, i)) {
+            const bopos = PHRASE_OVERRIDES[phrase];
+            for (let k = 0; k < phrase.length; k++) {
+              out += `<ruby>${escapeHtml(phrase[k])}<rt style="font-size:8pt;">${escapeHtml(bopos[k])}</rt></ruby>`;
+            }
+            i += phrase.length;
+            matched = true;
+            break;
+          }
+        }
+        if (matched) continue;
+        const ch = str[i];
+        if (CHAR_ZHUYIN[ch]) {
+          out += `<ruby>${escapeHtml(ch)}<rt style="font-size:8pt;">${escapeHtml(CHAR_ZHUYIN[ch])}</rt></ruby>`;
+        } else {
+          out += escapeHtml(ch);
+        }
+        i++;
+      }
+      return out;
+    }
+
+    function generate() {
+      const scope = document.getElementById('ws-scope').value;
+      const count = Number(document.getElementById('ws-count').value);
+      let pool = scope === 'full'
+        ? shuffle(QUESTIONS)
+        : shuffle(QUESTIONS.filter(q => q.lesson === Number(scope)));
+
+      currentItems = pool.slice(0, Math.min(count, pool.length)).map(q => {
+        const opts = shuffle(q.options.map((t, i) => ({ t, ok: i === q.answer })));
+        return { ...q, opts };
+      });
+
+      currentTitleText = scope === 'full'
+        ? '國小一年級上學期 國語期末複習學習單（第1～6課）'
+        : `國小國語 1上 複習學習單（${LESSONS.find(l => l.id === Number(scope)).num}）`;
+      document.getElementById('sheet-title').innerHTML = renderZhuyin(currentTitleText);
+      render();
+    }
+
+    function render() {
+      const labels = ['①', '②', '③', '④'];
+      document.getElementById('ws-body').innerHTML = currentItems.map((item, idx) => {
+        const ansIdx = item.opts.findIndex(o => o.ok);
+        return `
+          <div class="ws-q">
+            <div class="ws-q-title">（　）${idx + 1}. ${renderZhuyin(item.q)}</div>
+            <div class="ws-opts">
+              ${item.opts.map((o, i) => `<div>${labels[i]} ${item.bopoOptions ? renderBopoOnly(o.t) : renderZhuyin(o.t)}</div>`).join('')}
+            </div>
+            ${showAns ? `<div class="ws-ans-line">解答：${labels[ansIdx]}　${renderZhuyin(item.exp)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function downloadWord() {
+      const labels = ['①', '②', '③', '④'];
+      const qHtml = currentItems.map((item, idx) => {
+        const ansIdx = item.opts.findIndex(o => o.ok);
+        const optRows = `
+          <table style="width:100%; border-collapse:collapse; margin:4pt 0 0 18pt; font-size:13pt;">
+            <tr>
+              <td style="width:50%; padding:3pt 6pt;">${labels[0]} ${item.bopoOptions ? escapeHtml(item.opts[0].t) : toWordRuby(item.opts[0].t)}</td>
+              <td style="width:50%; padding:3pt 6pt;">${labels[1]} ${item.bopoOptions ? escapeHtml(item.opts[1].t) : toWordRuby(item.opts[1].t)}</td>
+            </tr>
+            <tr>
+              <td style="width:50%; padding:3pt 6pt;">${labels[2]} ${item.bopoOptions ? escapeHtml(item.opts[2].t) : toWordRuby(item.opts[2].t)}</td>
+              <td style="width:50%; padding:3pt 6pt;">${labels[3]} ${item.bopoOptions ? escapeHtml(item.opts[3].t) : toWordRuby(item.opts[3].t)}</td>
+            </tr>
+          </table>
+        `;
+        const ansHtml = showAns
+          ? `<div style="margin:6pt 0 0 18pt; padding:4pt 8pt; background:#dcfce7; color:#166534; font-size:11.5pt;"><strong>解答：${labels[ansIdx]}</strong>　${toWordRuby(item.exp)}</div>`
+          : '';
+        return `
+          <div style="margin-bottom:14pt; padding-bottom:10pt; border-bottom:1pt dashed #cbd5e1; page-break-inside:avoid;">
+            <div style="font-size:14pt; font-weight:bold; line-height:1.9;">（　）${idx + 1}. ${toWordRuby(item.q)}</div>
+            ${optRows}
+            ${ansHtml}
+          </div>
+        `;
+      }).join('');
+
+      const docHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>${escapeHtml(currentTitleText)}</title>
+          <style>
+            @page { size: A4; margin: 15mm; }
+            body { font-family: "BiauKai", "DFKai-SB", "Microsoft JhengHei", sans-serif; color: #111827; }
+          </style>
+        </head>
+        <body>
+          <div style="text-align:center; border-bottom:2pt solid #111827; padding-bottom:10pt; margin-bottom:16pt;">
+            <h1 style="font-size:18pt; margin:0 0 8pt;">${toWordRuby(currentTitleText)}</h1>
+            <div style="font-size:12.5pt;">班級：＿＿＿＿＿　　座號：＿＿＿　　姓名：＿＿＿＿＿＿　　得分：＿＿＿＿</div>
+          </div>
+          ${qHtml}
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff' + docHtml], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const scope = document.getElementById('ws-scope').value;
+      const suffix = showAns ? '_含解答' : '';
+      a.download = `一上國語學習單_${scope === 'full' ? '全範圍' : '第' + scope + '課'}${suffix}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadPdf() {
+      const oldTitle = document.title;
+      const scope = document.getElementById('ws-scope').value;
+      document.title = `一上國語學習單_${scope === 'full' ? '全範圍' : '第' + scope + '課'}${showAns ? '_含解答' : ''}`;
+      window.print();
+      setTimeout(() => { document.title = oldTitle; }, 1000);
+    }
+
+    document.getElementById('btn-regen').addEventListener('click', generate);
+    document.getElementById('ws-scope').addEventListener('change', generate);
+    document.getElementById('ws-count').addEventListener('change', generate);
+    document.getElementById('btn-dl-word').addEventListener('click', downloadWord);
+    document.getElementById('btn-dl-pdf').addEventListener('click', downloadPdf);
+    document.getElementById('btn-ans').addEventListener('click', e => {
+      showAns = !showAns;
+      e.currentTarget.textContent = showAns ? '🙈 隱藏解答' : '👁️ 顯示解答';
+      render();
+    });
+
+    generate();
+  </script>
+</body>
+</html>

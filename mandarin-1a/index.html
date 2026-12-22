@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一上國語期末大挑戰｜互動複習與英雄排行榜</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 彩帶慶祝畫布 -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- 頂部導覽列 -->
+  <header class="top-header">
+    <div class="header-inner">
+      <button class="brand-btn" id="btn-brand-home" type="button">
+        <span class="brand-icon">🎒</span>
+        <span class="brand-title" data-zy="一上國語期末大挑戰">一上國語期末大挑戰</span>
+      </button>
+
+      <nav class="main-nav" aria-label="主要功能選單">
+        <button class="nav-btn active" data-view="home" type="button">
+          <span class="nav-emoji">🏆</span>
+          <span data-zy="積分競賽">積分競賽</span>
+        </button>
+        <button class="nav-btn" data-view="lessons" type="button">
+          <span class="nav-emoji">🗺️</span>
+          <span data-zy="六課闖關">六課闖關</span>
+        </button>
+        <button class="nav-btn" data-view="flashcards" type="button">
+          <span class="nav-emoji">🃏</span>
+          <span data-zy="生字閃卡">生字閃卡</span>
+        </button>
+        <button class="nav-btn" data-view="leaderboard" type="button">
+          <span class="nav-emoji">🥇</span>
+          <span data-zy="英雄排行榜">英雄排行榜</span>
+        </button>
+      </nav>
+
+      <div class="header-tools">
+        <a href="../" class="tool-btn" style="text-decoration:none;" title="回複習首頁">
+          <span class="tool-icon">🏠</span>
+          <span>回首頁</span>
+        </a>
+        <a href="./worksheet.html" class="tool-btn" style="text-decoration:none;" title="列印國語學習單">
+          <span class="tool-icon">📄</span>
+          <span>學習單</span>
+        </a>
+        <button class="tool-btn active" id="btn-toggle-zhuyin" type="button" title="切換注音顯示">
+          <span class="tool-icon">ㄅ</span>
+          <span id="zhuyin-toggle-label" data-zy="注音：開">注音：開</span>
+        </button>
+        <button class="tool-btn" id="btn-toggle-voice" type="button" title="切換自動語音朗讀">
+          <span class="tool-icon">🗣️</span>
+          <span id="voice-toggle-label" data-zy="朗讀：關">朗讀：關</span>
+        </button>
+        <button class="tool-btn active" id="btn-toggle-sound" type="button" title="切換遊戲音效">
+          <span class="tool-icon">🔊</span>
+          <span id="sound-toggle-label" data-zy="音效：開">音效：開</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== 1. 首頁 / 積分競賽設定 ==================== -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-banner">
+        <div class="hero-text">
+          <div class="hero-badge" data-zy="第一課到第六課 全範圍複習">第一課到第六課 全範圍複習</div>
+          <h1 data-zy="國語期末衝刺積分賽！">國語期末衝刺積分賽！</h1>
+          <p class="hero-sub" data-zy="答對得積分、連擊加倍送，快來搶下英雄排行榜第一名！">
+            答對得積分、連擊加倍送，快來搶下英雄排行榜第一名！
+          </p>
+        </div>
+        <div class="hero-mini-podium" id="home-mini-podium">
+          <!-- JS 動態填入前三名預覽 -->
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <!-- 左側：小選手報到 -->
+        <div class="card setup-card">
+          <h2 class="card-title">
+            <span>🌟</span>
+            <span data-zy="第一步：小選手報到">第一步：小選手報到</span>
+          </h2>
+
+          <div class="form-group">
+            <label for="player-name-input" class="form-label" data-zy="輸入你的名字或座號：">輸入你的名字或座號：</label>
+            <input
+              type="text"
+              id="player-name-input"
+              class="name-input"
+              maxlength="12"
+              placeholder="例如：1號 小明"
+              autocomplete="off"
+            />
+            <div class="input-hint" data-zy="寫上名字，成績就會登上排行榜喔！">寫上名字，成績就會登上排行榜喔！</div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label" data-zy="挑一隻可愛夥伴當頭像：">挑一隻可愛夥伴當頭像：</div>
+            <div class="avatar-grid" id="avatar-picker">
+              <!-- JS 動態生成頭像 -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 右側：選擇挑戰範圍 -->
+        <div class="card setup-card">
+          <h2 class="card-title">
+            <span>🎯</span>
+            <span data-zy="第二步：選擇挑戰範圍">第二步：選擇挑戰範圍</span>
+          </h2>
+
+          <div class="scope-list" id="scope-picker">
+            <!-- JS 動態生成範圍按鈕 -->
+          </div>
+
+          <div class="rules-box">
+            <div class="rule-item"><span>⚡</span><span data-zy="答對愈快，速度加分愈多！">答對愈快，速度加分愈多！</span></div>
+            <div class="rule-item"><span>🔥</span><span data-zy="連續答對會有連擊加倍喔！">連續答對會有連擊加倍喔！</span></div>
+            <div class="rule-item"><span>🔊</span><span data-zy="每一題都可以按喇叭聽老師唸題目！">每一題都可以按喇叭聽老師唸題目！</span></div>
+          </div>
+
+          <button id="btn-start-game" class="btn-primary btn-huge" type="button">
+            <span>🚀</span>
+            <span data-zy="開始挑戰！">開始挑戰！</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 競賽答題區 ==================== -->
+    <section id="view-quiz" class="view-section">
+      <div class="quiz-hud">
+        <div class="hud-player">
+          <span class="hud-avatar" id="hud-avatar">🐻</span>
+          <div class="hud-player-info">
+            <div class="hud-name" id="hud-name">小選手</div>
+            <div class="hud-scope" id="hud-scope">全部範圍</div>
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <div class="stat-pill stat-progress">
+            <span class="stat-label" data-zy="題目">題目</span>
+            <span class="stat-val" id="hud-progress">1 / 12</span>
+          </div>
+          <div class="stat-pill stat-score">
+            <span class="stat-label" data-zy="積分">積分</span>
+            <span class="stat-val" id="hud-score">0</span>
+          </div>
+          <div class="stat-pill stat-combo" id="hud-combo-pill">
+            <span class="stat-label" data-zy="連擊">連擊</span>
+            <span class="stat-val" id="hud-combo">0</span>
+          </div>
+        </div>
+
+        <button class="btn-quit" id="btn-quit-quiz" type="button" data-zy="離開">離開</button>
+      </div>
+
+      <!-- 速度加分計時條 -->
+      <div class="timer-wrap">
+        <div class="timer-label">
+          <span>⏱️</span>
+          <span data-zy="速度加分條">速度加分條</span>
+          <span class="timer-sec" id="timer-sec">25</span>
+        </div>
+        <div class="timer-track">
+          <div class="timer-fill" id="timer-fill"></div>
+        </div>
+      </div>
+
+      <!-- 題目卡片 -->
+      <div class="card question-card" id="question-card">
+        <div class="q-meta">
+          <div class="q-tags">
+            <span class="q-tag q-tag-lesson" id="q-lesson-tag">第一課</span>
+            <span class="q-tag q-tag-cat" id="q-cat-tag">注音生字</span>
+          </div>
+          <div class="q-voice-btns">
+            <button class="btn-speak" id="btn-speak-question" type="button">
+              <span>🔊</span>
+              <span data-zy="唸題目">唸題目</span>
+            </button>
+            <button class="btn-speak btn-speak-all" id="btn-speak-all" type="button">
+              <span>🗣️</span>
+              <span data-zy="唸題目和選項">唸題目和選項</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="q-text" id="q-text"></div>
+
+        <div class="options-grid" id="options-grid">
+          <!-- JS 動態填入 4 個選項 -->
+        </div>
+
+        <!-- 答題回饋區 -->
+        <div class="feedback-panel hidden" id="feedback-panel">
+          <div class="feedback-header">
+            <span class="feedback-emoji" id="feedback-emoji">🎉</span>
+            <div class="feedback-title-wrap">
+              <div class="feedback-title" id="feedback-title"></div>
+              <div class="feedback-points" id="feedback-points"></div>
+            </div>
+          </div>
+          <div class="feedback-exp" id="feedback-exp"></div>
+          <button class="btn-primary btn-next" id="btn-next-question" type="button">
+            <span data-zy="下一題">下一題</span>
+            <span>➡️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 結算成績與登榜 ==================== -->
+    <section id="view-result" class="view-section">
+      <div class="card result-card">
+        <div class="result-rank-badge" id="result-rank-badge"></div>
+        <div class="result-avatar" id="result-avatar">🐻</div>
+        <h2 class="result-headline" id="result-headline"></h2>
+        <div class="result-stars" id="result-stars">⭐⭐⭐</div>
+
+        <div class="result-metrics">
+          <div class="metric-box metric-score">
+            <div class="metric-label" data-zy="總積分">總積分</div>
+            <div class="metric-num" id="res-score">0</div>
+          </div>
+          <div class="metric-box metric-acc">
+            <div class="metric-label" data-zy="答對率">答對率</div>
+            <div class="metric-num" id="res-acc">100%</div>
+          </div>
+          <div class="metric-box metric-combo">
+            <div class="metric-label" data-zy="最高連擊">最高連擊</div>
+            <div class="metric-num" id="res-combo">0</div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-primary" id="btn-res-leaderboard" type="button">
+            <span>🥇</span>
+            <span data-zy="看英雄排行榜">看英雄排行榜</span>
+          </button>
+          <button class="btn-secondary" id="btn-res-replay" type="button">
+            <span>🔄</span>
+            <span data-zy="再挑戰一次">再挑戰一次</span>
+          </button>
+          <button class="btn-accent" id="btn-res-next-student" type="button">
+            <span>👋</span>
+            <span data-zy="換下一位同學">換下一位同學</span>
+          </button>
+        </div>
+
+        <!-- 錯題小複習 -->
+        <div class="wrong-review hidden" id="wrong-review">
+          <h3 class="wrong-review-title">
+            <span>📝</span>
+            <span data-zy="錯題小複習（看過就會囉！）">錯題小複習（看過就會囉！）</span>
+          </h3>
+          <div class="wrong-list" id="wrong-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 六課闖關地圖 ==================== -->
+    <section id="view-lessons" class="view-section">
+      <div class="section-header">
+        <h2 data-zy="🗺️ 六課闖關大冒險">🗺️ 六課闖關大冒險</h2>
+        <p data-zy="每一課都可以先看課文和生字，再開始闖關收集三顆星！">
+          每一課都可以先看課文和生字，再開始闖關收集三顆星！
+        </p>
+      </div>
+      <div class="lessons-grid" id="lessons-grid">
+        <!-- JS 動態生成 6 課卡片 -->
+      </div>
+    </section>
+
+    <!-- ==================== 5. 生字閃卡複習室 ==================== -->
+    <section id="view-flashcards" class="view-section">
+      <div class="section-header">
+        <h2 data-zy="🃏 生字閃卡複習室（共 74 個生字）">🃏 生字閃卡複習室（共 74 個生字）</h2>
+        <p data-zy="點一下卡片就會翻面，可以看到部首、筆畫和寫字小幫手喔！">
+          點一下卡片就會翻面，可以看到部首、筆畫和寫字小幫手喔！
+        </p>
+      </div>
+
+      <div class="filter-bar" id="flashcard-filters">
+        <!-- JS 動態生成課次篩選 -->
+      </div>
+
+      <div class="flashcard-stage">
+        <div class="flashcard-counter" id="flashcard-counter">1 / 74</div>
+
+        <div class="flashcard-wrap" id="flashcard-wrap" tabindex="0" role="button" aria-label="翻轉生字卡片">
+          <div class="flashcard-inner" id="flashcard-inner">
+            <!-- 正面 -->
+            <div class="flashcard-face flashcard-front">
+              <div class="fc-lesson-badge" id="fc-lesson-badge">第一課</div>
+              <div class="fc-big-char" id="fc-big-char"></div>
+              <div class="fc-front-actions">
+                <button class="btn-speak" id="btn-fc-speak" type="button">
+                  <span>🔊</span>
+                  <span data-zy="唸給我聽">唸給我聽</span>
+                </button>
+              </div>
+              <div class="fc-flip-hint" data-zy="👆 點卡片翻面看部首和例詞">👆 點卡片翻面看部首和例詞</div>
+            </div>
+            <!-- 背面 -->
+            <div class="flashcard-face flashcard-back">
+              <div class="fc-back-top">
+                <div class="fc-mini-char" id="fc-mini-char"></div>
+                <div class="fc-stroke-badges" id="fc-stroke-badges"></div>
+              </div>
+              <div class="fc-info-row">
+                <div class="fc-info-label" data-zy="課本例詞：">課本例詞：</div>
+                <div class="fc-info-val" id="fc-words"></div>
+              </div>
+              <div class="fc-info-row fc-tip-box">
+                <div class="fc-info-label" data-zy="💡 寫字小幫手：">💡 寫字小幫手：</div>
+                <div class="fc-info-val" id="fc-tip"></div>
+              </div>
+              <div class="fc-flip-hint" data-zy="👆 再點一下翻回正面">👆 再點一下翻回正面</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-controls">
+          <button class="btn-secondary" id="btn-fc-prev" type="button">
+            <span>⬅️</span>
+            <span data-zy="上一個字">上一個字</span>
+          </button>
+          <button class="btn-accent" id="btn-fc-random" type="button">
+            <span>🎲</span>
+            <span data-zy="隨機抽字">隨機抽字</span>
+          </button>
+          <button class="btn-primary" id="btn-fc-next" type="button">
+            <span data-zy="下一個字">下一個字</span>
+            <span>➡️</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="char-quick-grid" id="char-quick-grid">
+        <!-- JS 動態生成快速選字格子 -->
+      </div>
+    </section>
+
+    <!-- ==================== 6. 英雄排行榜 ==================== -->
+    <section id="view-leaderboard" class="view-section">
+      <div class="section-header">
+        <h2 data-zy="🥇 一上國語英雄排行榜">🥇 一上國語英雄排行榜</h2>
+        <p data-zy="教室裡大家輪流挑戰，看看誰能搶下前三名寶座！">
+          教室裡大家輪流挑戰，看看誰能搶下前三名寶座！
+        </p>
+      </div>
+
+      <div class="filter-bar" id="lb-filters">
+        <button class="filter-btn active" data-lb-filter="all" type="button" data-zy="全部紀錄">全部紀錄</button>
+        <button class="filter-btn" data-lb-filter="full" type="button" data-zy="全範圍積分賽">全範圍積分賽</button>
+        <button class="filter-btn" data-lb-filter="lesson" type="button" data-zy="單課闖關">單課闖關</button>
+      </div>
+
+      <!-- 前三名頒獎台 -->
+      <div class="podium-stage" id="podium-stage">
+        <!-- JS 動態生成 2 / 1 / 3 名頒獎台 -->
+      </div>
+
+      <!-- 完整排行榜名單 -->
+      <div class="card lb-table-card">
+        <div class="lb-table-header">
+          <h3 data-zy="📋 完整排行名單">📋 完整排行名單</h3>
+          <div class="lb-actions">
+            <button class="btn-primary btn-sm" id="btn-lb-play" type="button">
+              <span>🚀</span>
+              <span data-zy="我也要挑戰">我也要挑戰</span>
+            </button>
+            <button class="btn-danger-outline btn-sm" id="btn-lb-clear" type="button">
+              <span>🗑️</span>
+              <span data-zy="清空排行榜">清空排行榜</span>
+            </button>
+          </div>
+        </div>
+        <div id="lb-list" class="lb-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 課文預覽彈窗 -->
+  <div class="modal-backdrop hidden" id="lesson-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-lesson-title"></h3>
+        <button class="modal-close" id="btn-close-modal" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-toolbar">
+          <button class="btn-speak" id="btn-speak-lesson" type="button">
+            <span>🔊</span>
+            <span data-zy="朗讀課文">朗讀課文</span>
+          </button>
+        </div>
+        <div class="lesson-text-box" id="modal-lesson-text"></div>
+        <h4 class="modal-sub-title" data-zy="本課生字">本課生字</h4>
+        <div class="modal-chars-grid" id="modal-lesson-chars"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" id="btn-modal-start-lesson" type="button">
+          <span>⚔️</span>
+          <span data-zy="開始這一課的闖關！">開始這一課的闖關！</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 語音提示吐司 -->
+  <div id="voice-toast" class="voice-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- 腳本載入 -->
+  <script src="zhuyin.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
