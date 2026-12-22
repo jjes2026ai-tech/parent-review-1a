@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>一年級上學期・親子互動複習網（國語・數學）</title>
+  <style>
+    :root {
+      --bg-top: #e0f2fe;
+      --bg-mid: #f0f9ff;
+      --bg-bot: #fefce8;
+      --ink: #0f172a;
+      --muted: #475569;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --mandarin-a: #ea580c;
+      --mandarin-b: #f97316;
+      --mandarin-soft: #fff7ed;
+      --mandarin-border: #fed7aa;
+      --math-a: #0284c7;
+      --math-b: #0ea5e9;
+      --math-soft: #f0f9ff;
+      --math-border: #bae6fd;
+      --flash-a: #e11d48;
+      --flash-b: #f43f5e;
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(155deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bot) 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 18px 56px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 48%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: 28px;
+      padding: 28px 28px 24px;
+      box-shadow: 0 18px 40px rgba(2, 132, 199, 0.24);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      right: -60px;
+      top: -90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-badge {
+      width: 62px;
+      height: 62px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(22px, 3.6vw, 30px);
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+    .brand p {
+      margin: 5px 0 0;
+      font-size: 14.5px;
+      opacity: 0.94;
+      font-weight: 600;
+    }
+
+    .hero-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Progress Bar Strip */
+    .progress-strip {
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    }
+    .progress-items {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .progress-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    .btn-reset-local {
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #64748b;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-reset-local:hover { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+
+    /* Subject Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .course-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 2.5px solid var(--border);
+      padding: 24px 22px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .course-card.mandarin {
+      border-color: var(--mandarin-border);
+      background: linear-gradient(180deg, var(--mandarin-soft) 0%, #ffffff 34%);
+    }
+    .course-card.math {
+      border-color: var(--math-border);
+      background: linear-gradient(180deg, var(--math-soft) 0%, #ffffff 34%);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .subject-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .mandarin .subject-tag { background: #ffedd5; color: #c2410c; }
+    .math .subject-tag { background: #e0f2fe; color: #0369a1; }
+
+    .card-icon {
+      font-size: 40px;
+      line-height: 1;
+    }
+
+    .course-card h2 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+    }
+    .course-sub {
+      margin: -6px 0 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .course-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #475569;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 2px 0;
+    }
+    .feat-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 6px;
+    }
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 440px) {
+      .action-row { grid-template-columns: 1fr; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-size: 15.5px;
+      font-weight: 900;
+      text-decoration: none;
+      transition: transform 0.12s, box-shadow 0.15s;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn-mandarin {
+      background: linear-gradient(135deg, var(--mandarin-a), var(--mandarin-b));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
+    }
+    .btn-math {
+      background: linear-gradient(135deg, var(--math-a), var(--math-b));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+    }
+    .btn-flash {
+      background: linear-gradient(135deg, var(--flash-a), var(--flash-b));
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.24);
+    }
+    .btn-soft {
+      background: #f8fafc;
+      color: #1e293b;
+      border: 2px solid #cbd5e1;
+    }
+    .btn-soft:hover { background: #f1f5f9; }
+
+    /* Parent Tip Box */
+    .tip-box {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px dashed #cbd5e1;
+      border-radius: 20px;
+      padding: 16px 20px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #475569;
+    }
+    .tip-box strong { color: #0f172a; }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 12.5px;
+      color: #64748b;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="brand">
+          <div class="brand-badge">🎒</div>
+          <div>
+            <h1>一年級上學期・親子互動複習網</h1>
+            <p>打開網址就能練習！免登入、免填教室代碼，平板與手機都能玩</p>
+          </div>
+        </div>
+        <div class="hero-pills">
+          <span class="hero-pill">📖 一上國語</span>
+          <span class="hero-pill">🔢 一上數學</span>
+          <span class="hero-pill">✨ 單機運作・零資料庫</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 本機學習進度總覽（僅存於家長裝置瀏覽器，不佔用任何雲端資料庫） -->
+    <section class="progress-strip" aria-label="本機練習紀錄">
+      <div class="progress-items">
+        <span class="progress-chip">📖 國語星星：<strong id="statMandarinStars">0</strong> 顆</span>
+        <span class="progress-chip">🔢 數學星星：<strong id="statMathStars">0</strong> / 15 顆</span>
+        <span class="progress-chip">⚡ 速算閃卡最高：<strong id="statFlashBest">0</strong> 題（60秒）</span>
+      </div>
+      <button type="button" class="btn-reset-local" onclick="resetLocalProgress()">🗑️ 清除本機紀錄</button>
+    </section>
+
+    <main class="grid">
+      <!-- ==================== 一上國語 ==================== -->
+      <article class="course-card mandarin">
+        <div class="card-top">
+          <span class="subject-tag">📖 一年級上學期・國語</span>
+          <span class="card-icon">📚</span>
+        </div>
+        <h2>一上國語期末大挑戰</h2>
+        <p class="course-sub">第 1～6 課完整複習（支援注音開關＋語音唸題）</p>
+        <p class="course-desc">
+          包含生字、注音、部首、語詞、形近字與課文理解。內建六課闖關地圖、生字翻面閃卡、本機家庭英雄排行榜，以及可列印的 Word／PDF 複習學習單。
+        </p>
+        <div class="feature-list">
+          <span class="feat-pill">🏆 積分競賽</span>
+          <span class="feat-pill">🗺️ 六課闖關</span>
+          <span class="feat-pill">🃏 生字閃卡</span>
+          <span class="feat-pill">🔊 語音朗讀</span>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-mandarin" href="./mandarin-1a/">🚀 開始國語互動複習</a>
+          <div class="action-row">
+            <a class="btn btn-soft" href="./mandarin-1a/?view=flashcards">🃏 直接練生字閃卡</a>
+            <a class="btn btn-soft" href="./mandarin-1a/worksheet.html">📄 列印國語學習單</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== 一上數學 ==================== -->
+      <article class="course-card math">
+        <div class="card-top">
+          <span class="subject-tag">🔢 一年級上學期・數學</span>
+          <span class="card-icon">🚀</span>
+        </div>
+        <h2>一上數學闖關＆速算閃卡</h2>
+        <p class="course-sub">第 6～9 單元互動闖關＋10以內加減速算閃卡</p>
+        <p class="course-desc">
+          涵蓋「30以內的數、10以內加減法、幾點鐘」視覺化平板闖關，並將紅白對抗賽改版為<strong>單機數學閃卡</strong>（支援 60 秒爆氣球衝刺與親子翻牌自測），還可一鍵產出紙本學習單！
+        </p>
+        <div class="feature-list">
+          <span class="feat-pill">🏝️ 30以內的數</span>
+          <span class="feat-pill">➕➖ 10以內加減</span>
+          <span class="feat-pill">⏰ 幾點鐘</span>
+          <span class="feat-pill">⚡ 單機速算閃卡</span>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-math" href="./math-1a/adventure.html">🚀 開始數學闖關大冒險</a>
+          <div class="action-row">
+            <a class="btn btn-flash" href="./math-1a/flashcards.html">⚡ 10以內加減閃卡</a>
+            <a class="btn btn-soft" href="./math-1a/worksheet.html">📄 列印數學學習單</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <section class="tip-box">
+      <strong>👨‍👩‍👧 給家長的使用小提醒：</strong><br />
+      1. 本網站為<strong>純靜態單機模式</strong>，所有星星、徽章與閃卡最高紀錄皆儲存在這台手機／平板的瀏覽器中，無須帳號密碼也不會上傳任何個人資料。<br />
+      2. 建議家長陪伴一年級孩子練習時，可開啟右上角的「ㄅ 注音」與「🗣️ 語音朗讀」，或利用「⚡ 10以內加減閃卡」的「親子翻牌模式」一起口算互動！
+    </section>
+
+    <footer>
+      一年級上學期親子複習網・純靜態零資料庫版
+    </footer>
+  </div>
+
+  <script>
+    function loadLocalStats() {
+      try {
+        const mStarsObj = JSON.parse(localStorage.getItem('g1_mandarin_stars_v1') || '{}');
+        const mTotal = Object.values(mStarsObj).reduce((sum, v) => sum + (Number(v) || 0), 0);
+        document.getElementById('statMandarinStars').textContent = mTotal;
+      } catch { /* ignore */ }
+
+      try {
+        const mathProg = JSON.parse(localStorage.getItem('math1a_ipad_progress') || '{}');
+        const mathTotal = ['u6', 'u7', 'u8', 'u9', 'boss'].reduce((sum, k) => sum + (Number(mathProg[k]) || 0), 0);
+        document.getElementById('statMathStars').textContent = mathTotal;
+      } catch { /* ignore */ }
+
+      try {
+        const fc = JSON.parse(localStorage.getItem('math1a_flashcard_records_v1') || '{}');
+        document.getElementById('statFlashBest').textContent = Number(fc.bestSprint) || 0;
+      } catch { /* ignore */ }
+    }
+
+    function resetLocalProgress() {
+      if (!confirm('確定要清除這台裝置上的一上國語、一上數學與閃卡練習紀錄嗎？')) return;
+      [
+        'g1_mandarin_stars_v1',
+        'g1_mandarin_leaderboard_v1',
+        'math1a_ipad_progress',
+        'math1a_flashcard_records_v1'
+      ].forEach(k => localStorage.removeItem(k));
+      loadLocalStats();
+    }
+
+    loadLocalStats();
+  </script>
+</body>
+</html>
