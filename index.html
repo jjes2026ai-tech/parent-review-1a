@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>一年級上學期・親子互動複習網（國語・數學）</title>
+  <title>國小親子互動複習入口網｜年級・學期・科目一站整合</title>
   <style>
     :root {
       --bg-top: #e0f2fe;
@@ -40,7 +40,7 @@
     }
 
     .wrap {
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 24px 18px 56px;
     }
@@ -54,7 +54,7 @@
       box-shadow: 0 18px 40px rgba(2, 132, 199, 0.24);
       position: relative;
       overflow: hidden;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     .hero::after {
       content: "";
@@ -123,26 +123,86 @@
       backdrop-filter: blur(6px);
     }
 
-    /* Progress Bar Strip */
-    .progress-strip {
+    /* Filter Bar (Portal Navigation) */
+    .filter-bar {
       background: rgba(255, 255, 255, 0.92);
       border: 2px solid var(--border);
       border-radius: 20px;
       padding: 14px 18px;
-      margin-bottom: 22px;
+      margin-bottom: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
       box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+    }
+    .filter-groups {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-label {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .pill-btn {
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.12s;
+    }
+    .pill-btn:hover { background: #f8fafc; }
+    .pill-btn.active {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.24);
+    }
+
+    .course-count {
+      font-size: 13px;
+      font-weight: 800;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Progress Bar Strip */
+    .progress-strip {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 11px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .progress-items {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 800;
       color: #334155;
     }
@@ -152,7 +212,7 @@
       gap: 6px;
       background: #f8fafc;
       border: 1.5px solid #e2e8f0;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
     }
     .btn-reset-local {
@@ -168,7 +228,7 @@
     }
     .btn-reset-local:hover { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
 
-    /* Subject Grid */
+    /* Course Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -224,12 +284,12 @@
 
     .course-card h2 {
       margin: 0;
-      font-size: 24px;
+      font-size: 23px;
       font-weight: 900;
     }
     .course-sub {
       margin: -6px 0 0;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--muted);
     }
@@ -309,6 +369,17 @@
     }
     .btn-soft:hover { background: #f1f5f9; }
 
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: #fff;
+      border: 2px dashed #cbd5e1;
+      border-radius: 22px;
+      color: #64748b;
+      font-weight: 800;
+    }
+
     /* Parent Tip Box */
     .tip-box {
       margin-top: 22px;
@@ -338,96 +409,130 @@
         <div class="brand">
           <div class="brand-badge">🎒</div>
           <div>
-            <h1>一年級上學期・親子互動複習網</h1>
-            <p>打開網址就能練習！免登入、免填教室代碼，平板與手機都能玩</p>
+            <h1 id="siteTitle">國小親子互動複習入口網</h1>
+            <p id="siteSubtitle">打開網址就能練習！免登入、零資料庫，平板與手機都能玩</p>
           </div>
         </div>
         <div class="hero-pills">
-          <span class="hero-pill">📖 一上國語</span>
-          <span class="hero-pill">🔢 一上數學</span>
+          <span class="hero-pill">📚 單一入口・持續擴充</span>
           <span class="hero-pill">✨ 單機運作・零資料庫</span>
         </div>
       </div>
     </header>
 
-    <!-- 本機學習進度總覽（僅存於家長裝置瀏覽器，不佔用任何雲端資料庫） -->
+    <!-- 入口網篩選列（年級／學期／科目） -->
+    <nav class="filter-bar" aria-label="課程篩選">
+      <div class="filter-groups">
+        <div class="filter-group" id="gradeFilter"></div>
+        <div class="filter-group" id="semesterFilter"></div>
+        <div class="filter-group" id="subjectFilter"></div>
+      </div>
+      <span class="course-count" id="courseCount">共 0 個課程</span>
+    </nav>
+
+    <!-- 本機學習進度總覽 -->
     <section class="progress-strip" aria-label="本機練習紀錄">
       <div class="progress-items">
-        <span class="progress-chip">📖 國語星星：<strong id="statMandarinStars">0</strong> 顆</span>
-        <span class="progress-chip">🔢 數學星星：<strong id="statMathStars">0</strong> / 15 顆</span>
+        <span class="progress-chip">📖 一上國語星星：<strong id="statMandarinStars">0</strong> 顆</span>
+        <span class="progress-chip">🔢 一上數學星星：<strong id="statMathStars">0</strong> / 15 顆</span>
         <span class="progress-chip">⚡ 速算閃卡最高：<strong id="statFlashBest">0</strong> 題（60秒）</span>
       </div>
       <button type="button" class="btn-reset-local" onclick="resetLocalProgress()">🗑️ 清除本機紀錄</button>
     </section>
 
-    <main class="grid">
-      <!-- ==================== 一上國語 ==================== -->
-      <article class="course-card mandarin">
-        <div class="card-top">
-          <span class="subject-tag">📖 一年級上學期・國語</span>
-          <span class="card-icon">📚</span>
-        </div>
-        <h2>一上國語期末大挑戰</h2>
-        <p class="course-sub">第 1～6 課完整複習（支援注音開關＋語音唸題）</p>
-        <p class="course-desc">
-          包含生字、注音、部首、語詞、形近字與課文理解。內建六課闖關地圖、生字翻面閃卡、本機家庭英雄排行榜，以及可列印的 Word／PDF 複習學習單。
-        </p>
-        <div class="feature-list">
-          <span class="feat-pill">🏆 積分競賽</span>
-          <span class="feat-pill">🗺️ 六課闖關</span>
-          <span class="feat-pill">🃏 生字閃卡</span>
-          <span class="feat-pill">🔊 語音朗讀</span>
-        </div>
-
-        <div class="actions">
-          <a class="btn btn-mandarin" href="./mandarin-1a/">🚀 開始國語互動複習</a>
-          <div class="action-row">
-            <a class="btn btn-soft" href="./mandarin-1a/?view=flashcards">🃏 直接練生字閃卡</a>
-            <a class="btn btn-soft" href="./mandarin-1a/worksheet.html">📄 列印國語學習單</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- ==================== 一上數學 ==================== -->
-      <article class="course-card math">
-        <div class="card-top">
-          <span class="subject-tag">🔢 一年級上學期・數學</span>
-          <span class="card-icon">🚀</span>
-        </div>
-        <h2>一上數學闖關＆速算閃卡</h2>
-        <p class="course-sub">第 6～9 單元互動闖關＋10以內加減速算閃卡</p>
-        <p class="course-desc">
-          涵蓋「30以內的數、10以內加減法、幾點鐘」視覺化平板闖關，並將紅白對抗賽改版為<strong>單機數學閃卡</strong>（支援 60 秒爆氣球衝刺與親子翻牌自測），還可一鍵產出紙本學習單！
-        </p>
-        <div class="feature-list">
-          <span class="feat-pill">🏝️ 30以內的數</span>
-          <span class="feat-pill">➕➖ 10以內加減</span>
-          <span class="feat-pill">⏰ 幾點鐘</span>
-          <span class="feat-pill">⚡ 單機速算閃卡</span>
-        </div>
-
-        <div class="actions">
-          <a class="btn btn-math" href="./math-1a/adventure.html">🚀 開始數學闖關大冒險</a>
-          <div class="action-row">
-            <a class="btn btn-flash" href="./math-1a/flashcards.html">⚡ 10以內加減閃卡</a>
-            <a class="btn btn-soft" href="./math-1a/worksheet.html">📄 列印數學學習單</a>
-          </div>
-        </div>
-      </article>
-    </main>
+    <!-- 動態課程卡片區 -->
+    <main class="grid" id="courseGrid"></main>
 
     <section class="tip-box">
       <strong>👨‍👩‍👧 給家長的使用小提醒：</strong><br />
-      1. 本網站為<strong>純靜態單機模式</strong>，所有星星、徽章與閃卡最高紀錄皆儲存在這台手機／平板的瀏覽器中，無須帳號密碼也不會上傳任何個人資料。<br />
-      2. 建議家長陪伴一年級孩子練習時，可開啟右上角的「ㄅ 注音」與「🗣️ 語音朗讀」，或利用「⚡ 10以內加減閃卡」的「親子翻牌模式」一起口算互動！
+      1. 本入口網為<strong>純靜態單機模式</strong>，所有星星、徽章與閃卡最高紀錄皆儲存在這台手機／平板的瀏覽器中，無須帳號密碼也不會上傳任何個人資料。<br />
+      2. 未來老師會陸續在同一個網址新增其他學期與單元，家長只要將此網頁<strong>加入書籤或主畫面</strong>就能隨時練習！
     </section>
 
     <footer>
-      一年級上學期親子複習網・純靜態零資料庫版
+      國小親子互動複習入口網・純靜態零資料庫版
     </footer>
   </div>
 
+  <script src="./catalog.js"></script>
   <script>
+    const catalog = window.PARENT_PORTAL_CATALOG || { grades: [], semesters: [], subjects: [], courses: [] };
+    const filter = { grade: 'all', semester: 'all', subject: 'all' };
+
+    function renderFilters() {
+      document.getElementById('siteTitle').textContent = catalog.siteTitle || '國小親子互動複習入口網';
+      document.getElementById('siteSubtitle').textContent = catalog.siteSubtitle || '';
+
+      const gWrap = document.getElementById('gradeFilter');
+      gWrap.innerHTML = `<span class="filter-label">年級：</span>` +
+        `<button type="button" class="pill-btn ${filter.grade === 'all' ? 'active' : ''}" onclick="setFilter('grade','all')">全部</button>` +
+        catalog.grades.map(g =>
+          `<button type="button" class="pill-btn ${filter.grade === g.id ? 'active' : ''}" onclick="setFilter('grade',${g.id})">${g.label}</button>`
+        ).join('');
+
+      const sWrap = document.getElementById('semesterFilter');
+      sWrap.innerHTML = `<span class="filter-label">學期：</span>` +
+        `<button type="button" class="pill-btn ${filter.semester === 'all' ? 'active' : ''}" onclick="setFilter('semester','all')">全部</button>` +
+        catalog.semesters.map(s =>
+          `<button type="button" class="pill-btn ${filter.semester === s.id ? 'active' : ''}" onclick="setFilter('semester','${s.id}')">${s.label}</button>`
+        ).join('');
+
+      const subWrap = document.getElementById('subjectFilter');
+      subWrap.innerHTML = `<span class="filter-label">科目：</span>` +
+        `<button type="button" class="pill-btn ${filter.subject === 'all' ? 'active' : ''}" onclick="setFilter('subject','all')">全部</button>` +
+        catalog.subjects.map(sub =>
+          `<button type="button" class="pill-btn ${filter.subject === sub.id ? 'active' : ''}" onclick="setFilter('subject','${sub.id}')">${sub.icon} ${sub.label}</button>`
+        ).join('');
+    }
+
+    function setFilter(key, val) {
+      filter[key] = val;
+      renderFilters();
+      renderCourses();
+    }
+
+    function renderCourses() {
+      const list = catalog.courses.filter(c =>
+        (filter.grade === 'all' || c.grade === filter.grade) &&
+        (filter.semester === 'all' || c.semester === filter.semester) &&
+        (filter.subject === 'all' || c.subject === filter.subject)
+      );
+
+      document.getElementById('courseCount').textContent = `顯示 ${list.length} 個課程`;
+      const grid = document.getElementById('courseGrid');
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state">目前這個篩選條件還沒有開放課程喔！請切換其他年級或科目。</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(c => {
+        const primaryCls = c.subject === 'mandarin' ? 'btn-mandarin' : 'btn-math';
+        const secBtns = (c.secondaryLinks || []).map(l => {
+          const cls = l.style === 'flash' ? 'btn-flash' : 'btn-soft';
+          return `<a class="btn ${cls}" href="${l.href}">${l.label}</a>`;
+        }).join('');
+        const feats = (c.features || []).map(f => `<span class="feat-pill">${f}</span>`).join('');
+
+        return `
+          <article class="course-card ${c.subject}">
+            <div class="card-top">
+              <span class="subject-tag">${c.badge}</span>
+              <span class="card-icon">${c.icon}</span>
+            </div>
+            <h2>${c.title}</h2>
+            <p class="course-sub">${c.subtitle}</p>
+            <p class="course-desc">${c.description}</p>
+            <div class="feature-list">${feats}</div>
+            <div class="actions">
+              <a class="btn ${primaryCls}" href="${c.primaryLink.href}">${c.primaryLink.label}</a>
+              ${secBtns ? `<div class="action-row">${secBtns}</div>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
     function loadLocalStats() {
       try {
         const mStarsObj = JSON.parse(localStorage.getItem('g1_mandarin_stars_v1') || '{}');
@@ -448,16 +553,15 @@
     }
 
     function resetLocalProgress() {
-      if (!confirm('確定要清除這台裝置上的一上國語、一上數學與閃卡練習紀錄嗎？')) return;
-      [
-        'g1_mandarin_stars_v1',
-        'g1_mandarin_leaderboard_v1',
-        'math1a_ipad_progress',
-        'math1a_flashcard_records_v1'
-      ].forEach(k => localStorage.removeItem(k));
+      if (!confirm('確定要清除這台裝置上的練習紀錄嗎？')) return;
+      const keys = new Set();
+      catalog.courses.forEach(c => (c.localStorageKeys || []).forEach(k => keys.add(k)));
+      keys.forEach(k => localStorage.removeItem(k));
       loadLocalStats();
     }
 
+    renderFilters();
+    renderCourses();
     loadLocalStats();
   </script>
 </body>
